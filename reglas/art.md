@@ -11,7 +11,8 @@ La persona tiene que cumplir **todas** estas condiciones:
 3. Tiene el **alta médica**.
 4. **No pasaron más de 2 años** desde esa alta.
 
-A CONFIRMAR: ¿el accidente "in itinere" (yendo o volviendo del trabajo) también califica? ¿Y las enfermedades profesionales?
+El accidente **in itinere** (yendo o volviendo del trabajo) **también califica** (confirmado).
+A CONFIRMAR: las enfermedades profesionales.
 
 ## Quién NO califica
 
