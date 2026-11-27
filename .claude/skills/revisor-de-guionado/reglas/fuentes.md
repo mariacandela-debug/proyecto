@@ -15,3 +15,11 @@ Las reglas de cada rama se derivaron de los avatares de la carpeta **PLANTILLAS 
 | previsional_amparo | Avatar - Previsional Amparo | 17V2HnvSWDeVnYBxg61gQ5uBVDZHXwB_h10j8F1vT8s0 | 2026-11-13T19:44:51Z |
 
 Si aparece un avatar nuevo en la carpeta (por ejemplo sucesiones o marcas) y la rama no tiene archivo en `reglas/`, avisá a la consultora y usá el avatar como fuente provisoria.
+
+## Ramas sin avatar todavía (pendientes)
+
+Cuando aparezca el avatar en la carpeta PLANTILLAS AVATAR, se crea su archivo en `reglas/` con sus filtros clásicos y se suma a la tabla de arriba:
+
+- Sucesiones
+- Registro de marcas
+- Amparos de salud

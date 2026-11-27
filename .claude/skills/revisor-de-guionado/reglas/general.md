@@ -14,7 +14,11 @@
 4. **Sin promesas garantizadas** de montos, resultados o plazos.
 5. **Datos reales tal cual:** montos y casos reales no se cambian ni se redondean. Nada de datos legales inventados: se marcan "a validar con el abogado".
 
+6. **Estadísticas y frases de impacto sin respaldo** (por ejemplo "8 de cada 10 trabajadores…", "el 80% comete este error"): se marcan **"para revisar"** (a tener en cuenta), no como alerta robusta, aunque el estudio las use seguido. La consultora decide si el dato es real.
+7. **Duración:** se confirmó que el tope de 45 segundos sigue valiendo para alertar. Pasar de 45 se marca igual, aunque el cliente use ese gancho o frase seguido: se marca para que la consultora lo revise.
+
 ## Qué es una alerta robusta y qué es una "a tener en cuenta"
+
 
 - **Robusta:** rompe un filtro clásico o universal (prescripción, público equivocado, duración muy larga, promesa garantizada, regla de plataforma). Va primero.
 - **A tener en cuenta (depende del estudio):** casos que algunos estudios toman y otros no (por ejemplo, tránsito con responsable fugado). Se avisa y la consultora revisa según los casos que toma su cliente.
