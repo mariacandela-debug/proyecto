@@ -1,47 +1,57 @@
-# Reglas por rama: ART (accidentes de trabajo)
+# Reglas por rama: ART (accidentes de trabajo y enfermedades profesionales)
 
-> BORRADOR. Solo incluye lo que se confirmó. Lo marcado "A CONFIRMAR" lo completa y aprueba la consultora.
+> BORRADOR. Fuente: "Avatar - ART Enfermedad" (carpeta PLANTILLAS AVATAR) más lo que confirmó la consultora. Lo marcado "A CONFIRMAR" lo aprueba la consultora.
 
-## Quién puede consultar (filtros)
+## A quién le habla el guion
 
-La persona tiene que cumplir **todas** estas condiciones:
+Trabajador en relación de dependencia, **en blanco y con ART**, que se accidentó en el trabajo o **in itinere** (yendo o volviendo, incluye moto, transporte y caídas en la calle), o que tiene una **enfermedad profesional** (hernia, tendinitis, hipoacusia, lumbalgia por esfuerzo repetido). Puede estar trabajando, de licencia, haber vuelto con dolor, haber renunciado o haberse quedado sin empresa.
 
-1. Se accidentó (accidente de trabajo).
-2. Estaba trabajando **en blanco** (registrada) al momento del accidente.
-3. Tiene el **alta médica**.
-4. **No pasaron más de 2 años** desde esa alta.
+Etapas del caso (un guion suele elegir una): accidentado sin denuncia, en tratamiento, denuncia rechazada, alta con porcentaje, alta sin incapacidad o prematura, volvió a trabajar con dolor, ya no está en la empresa, tratamiento que lo dejó peor, tiene abogado y no avanza, tiene una oferta de la ART.
 
-El accidente **in itinere** (yendo o volviendo del trabajo) **también califica** (confirmado).
-A CONFIRMAR: las enfermedades profesionales.
+## Quién NO es (el guion no debe invitarlos)
 
-## Quién NO califica
+- Trabaja en negro.
+- Ya cobró la indemnización o firmó un acuerdo (cobrar la ILT durante la licencia NO cuenta como cobro).
+- Tiene un rechazo de hace más de 2 años.
+- Tiene un seguro personal y no ART.
+- Es autónomo o monotributista.
+- Ya tiene abogado (salvo el ángulo "tiene abogado y el caso no avanza").
+- Solo quiere información gratis o pregunta montos sin intención de avanzar.
+- Rubro que no interesa: seguridad privada y vigilancia.
 
-- Trabaja o trabajaba en negro.
-- Todavía no tiene el alta.
-- Pasaron más de 2 años desde el alta.
+## Qué tiene que dejar a la vista un guion de PUBLICIDAD
 
-A CONFIRMAR: otros casos que se descartan (por ejemplo, accidente sin ART, accidente fuera del trabajo, ya tiene abogado, ya cobró y cerró el caso).
+- Que es para trabajadores **en blanco** (con ART) que se accidentaron o tienen una enfermedad por el trabajo.
+- La **zona del estudio** si el cliente la tiene (se toma de la ficha de estudio).
+- Que se cobra **a resultado**, sin adelantos (si el estudio lo permite decir).
+- El plazo de **2 años**, sin cambiarlo ni darlo por vencido o ilimitado.
 
-## Qué tiene que hacer el guion de publicidad
+## Fallas que marca el revisor
 
-- **Atraer:** gancho en los primeros segundos que hable a la persona accidentada.
-- **Filtrar:** dejar claro, dicho en voz o en pantalla, quién puede consultar. Deben quedar a la vista los cuatro filtros de arriba (o los más importantes si el formato es corto).
-- **Llamado a la acción** claro hacia la consulta.
+**De filtro (primero):**
+- No deja claro quién puede consultar.
+- Invita a no registrados, autónomos, monotributistas o a quien ya cobró.
+- Dice o sugiere que el plazo no importa ("no importa cuántos años pasaron").
+- Omite la zona del estudio en un guion de publicidad.
 
-## Qué cuenta como falla en la revisión
-
-**Fallas de filtro (se marcan primero):**
-- El guion no deja claro quién puede consultar.
-- Omite alguno de los filtros obligatorios (en blanco, alta, menos de 2 años).
-- Invita a consultar a personas que no califican (ejemplo: "¿trabajás en negro y te accidentaste? consultanos").
-- Contradice las condiciones (ejemplo: dice "sin importar cuánto tiempo pasó").
-
-**Fallas de promesa:**
+**De promesa / datos:**
 - Promete montos, resultados o plazos garantizados.
-A CONFIRMAR: otras promesas prohibidas o palabras que no se pueden usar.
+- Cambia, redondea o inventa montos o casos (los reales se usan tal cual: marinero 12,6% de incapacidad, $63 millones; marinero con meniscos, casi $20 millones; moto yendo al trabajo, $12 millones; enfermedad laboral en Santa Fe, $25 millones; zona sur, casi $38 millones).
+- Inventa datos legales (fórmulas, coeficientes, plazos) que no estén en el avatar: se marcan "a validar con el abogado".
+- Usa en ART la frase de laboral. En ART el reclamo es contra la ART, no contra el empleador.
 
-**Fallas generales** (valen para todas las ramas):
-- Tono de voz y estilo de marca del cliente.
-- Estructura: gancho, desarrollo, llamado a la acción.
-- Duración acorde al formato (anuncio vs. reel).
-- Ortografía y claridad.
+## Datos del avatar que sí se pueden usar
+
+- El alta no cierra el caso; se puede cuestionar.
+- El 0% de incapacidad cierra la etapa administrativa y abre el juicio.
+- Un rechazo no cierra el caso: se inicia igual ante la Superintendencia.
+- La denuncia también la puede hacer el trabajador; en los in itinere sirve la denuncia policial.
+- Si renunció o cerró la empresa, importa que estuviera vinculado al momento del accidente o la enfermedad.
+- Hay 2 años de plazo y un plazo propio para revisar lo que resolvió la Comisión Médica (el avatar no da el número).
+
+## A CONFIRMAR
+
+- **Conflicto con el filtro "tiene el alta":** la consultora dijo que el trabajador tiene que "tener el alta y que no pasen más de 2 años desde ese alta". El avatar incluye también a quien está en tratamiento o sin denuncia, y cuenta los 2 años de otra forma (rechazo de más de 2 años). ¿Cuál vale para publicidad?
+- ¿Desde qué fecha se cuentan los 2 años (accidente, alta, rechazo)?
+- Número exacto del plazo para revisar la Comisión Médica.
+- Promesas o palabras prohibidas adicionales.
