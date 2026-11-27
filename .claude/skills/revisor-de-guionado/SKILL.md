@@ -29,6 +29,7 @@ Cada consultora arma el Doc a su manera: **no uses la posición**. Los de public
 
 ## Pasos
 
+0. **Elegir la pestaña a revisar.** Los Docs tienen una pestaña por mes ("Mes 8 Noviembre"). **Por defecto revisá solo la pestaña del mes actual** (la que corresponde a la fecha de hoy o al mes que indique la consultora) y, si hay duda sobre cuál es, **preguntale** antes de revisar. Las pestañas de meses anteriores se usan solo para conocer el léxico y los filtros del cliente (paso 2). El conector devuelve todas las pestañas juntas: si el resultado es muy grande queda guardado en un archivo; recortá la sección de la pestaña del mes (por sus encabezados) con un script en vez de leer todo.
 1. **Leer el Doc** con el conector de Google Drive. Del encabezado sacá la rama, la consultora, el tono, la zona y el formato.
 1b. **Controlar si los avatares cambiaron:** mirá `reglas/fuentes.md` y, con el conector de Drive, consultá la fecha de modificación del avatar de la rama (`get_file_metadata`). Si es **posterior** a la que figura ahí, leé el avatar actualizado, usalo como fuente principal sobre las reglas guardadas, y avisale a la consultora que las reglas de esa rama pueden estar desactualizadas. Si hay un avatar nuevo en la carpeta PLANTILLAS AVATAR sin regla, avisá también.
 2. **Leer los guiones de tandas anteriores** del mismo cliente (Docs de meses previos en su carpeta y la hoja de seguimiento) para entender su léxico y sus filtros. Si algo que alertás ya aparece en tandas anteriores, avisalo igual pero aclará "ya aparece en tandas anteriores".
