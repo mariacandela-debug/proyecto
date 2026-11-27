@@ -18,8 +18,9 @@ Si aparece un avatar nuevo en la carpeta (por ejemplo sucesiones o marcas) y la 
 
 ## Ramas sin avatar todavía (pendientes)
 
-Cuando aparezca el avatar en la carpeta PLANTILLAS AVATAR, se crea su archivo en `reglas/` con sus filtros clásicos y se suma a la tabla de arriba:
+Cuando aparezca el avatar en la carpeta PLANTILLAS AVATAR, se crea o reemplaza su archivo en `reglas/` con sus filtros clásicos y se suma a la tabla de arriba:
 
-- Sucesiones
-- Registro de marcas
-- Amparos de salud
+- **Sucesiones**: regla provisoria `reglas/sucesiones.md` (desde guiones reales de Jato).
+- **Mala praxis**: regla provisoria `reglas/mala_praxis.md` (desde guiones reales de Grisi).
+- Registro de marcas: sin reglas.
+- Amparos de salud: sin reglas.
