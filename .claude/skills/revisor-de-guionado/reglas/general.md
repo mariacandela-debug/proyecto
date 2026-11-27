@@ -1,6 +1,6 @@
 # Filtros que valen para todos los casos y todos los estudios
 
-> BORRADOR. El revisor **advierte, no corrige**: marca la alerta y la consultora decide. Primero van los filtros robustos, los clásicos de cada rama. Lo que depende de los casos que toma cada estudio es una alerta "a tener en cuenta", no una falla.
+> BORRADOR. El revisor **solo revisa guiones PUBLICITARIOS (y híbridos)**, y **advierte, no corrige**: marca la alerta y la consultora decide. Primero van los filtros robustos, los clásicos de cada rama. Lo que depende de los casos que toma cada estudio es una alerta "a tener en cuenta", no una falla.
 
 ## Filtros universales (siempre)
 
@@ -10,7 +10,7 @@
    - Tránsito: en general 3 años ("hay que ver cada caso").
    - Familia: la cuota a futuro no prescribe; las cuotas atrasadas de más de 2 años pueden perderse.
 2. **Público correcto de la rama.** Por ejemplo, en ART el trabajador tiene que estar **en blanco**. Cada rama tiene sus filtros clásicos en `reglas/<rama>.md`.
-3. **Duración: no sobrepasar demasiado los 35 segundos.** Se estima por palabras de lo que se dice en cámara (gancho, desarrollo y llamados a la acción): unas 2,5 palabras por segundo, es decir unas 90 palabras para 35 segundos. Alertar cuando la estimación pase claramente de ese tiempo (más de ~100 palabras). Es una estimación; la consultora decide.
+3. **Duración: ideal alrededor de 35 segundos, máximo 45** (la guía de guionado pide "menos de 45 segundos"). Se estima por palabras de lo que se dice en cámara (gancho, desarrollo y llamados a la acción): unas 2,5 palabras por segundo, es decir unas 90 palabras para 35 segundos y unas 112 para 45. **Alerta robusta** si la estimación pasa claramente de 45 segundos; **a tener en cuenta** si queda entre 35 y 45. Es una estimación; la consultora decide.
 4. **Sin promesas garantizadas** de montos, resultados o plazos.
 5. **Datos reales tal cual:** montos y casos reales no se cambian ni se redondean. Nada de datos legales inventados: se marcan "a validar con el abogado".
 

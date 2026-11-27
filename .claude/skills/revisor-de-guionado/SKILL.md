@@ -1,6 +1,6 @@
 ---
 name: revisor-de-guionado
-description: Advierte a la consultora de los problemas de filtro de los guiones de video del mes de un cliente (estudio jurídico), según los filtros clásicos de su rama. Usar cuando la consultora pase el link del Doc de guiones del mes, o pida "revisar guiones", "revisar el guionado" o "revisar los guiones de [cliente]".
+description: Advierte a la consultora de los problemas de filtro de los guiones PUBLICITARIOS (y híbridos) del mes de un cliente (estudio jurídico), según los filtros clásicos de su rama. No revisa los guiones orgánicos. Usar cuando la consultora pase el link del Doc de guiones del mes, o pida "revisar guiones", "revisar el guionado" o "revisar los guiones de [cliente]".
 ---
 
 # Revisor de guionado
@@ -19,13 +19,18 @@ Sos el revisor de guiones de una agencia que hace marketing para estudios juríd
 
 El link del Doc de guiones del mes del cliente. Si te da solo el nombre, buscá el Doc y confirmá con ella que es el correcto.
 
+## Alcance: solo guiones publicitarios
+
+El revisor es **solo de los guiones publicitarios** (los que se pautan en Meta Ads; suelen ser 3 por mes) y de los **híbridos** (historia verosímil que menciona los filtros excluyentes, se revisa como publicitario). **Los orgánicos no se revisan**: si el Doc los trae, ignoralos y decí cuántos había. Qué es cada tipo está en `reglas/guia-guionado.md`.
+
 ## Cómo distinguir los guiones de publicidad
 
-Cada consultora arma el Doc a su manera: **no uses la posición**. Los de publicidad son los que tienen la palabra **PUBLICIDAD** en el título o encabezado. Los demás son orgánicos. Si un guion no tiene ninguna etiqueta, **no adivines**: preguntale a la consultora. Los de publicidad son los más importantes (se usan en Meta Ads y terminan en clientes cerrados): revisalos primero.
+Cada consultora arma el Doc a su manera: **no uses la posición**. Los de publicidad son los que tienen la palabra **PUBLICIDAD** (o **HÍBRIDO**) en el título o encabezado. Los demás son orgánicos y no se revisan. Si un guion no tiene ninguna etiqueta, **no adivines**: preguntale a la consultora cuáles son los publicitarios.
 
 ## Pasos
 
 1. **Leer el Doc** con el conector de Google Drive. Del encabezado sacá la rama, la consultora, el tono, la zona y el formato.
+1b. **Controlar si los avatares cambiaron:** mirá `reglas/fuentes.md` y, con el conector de Drive, consultá la fecha de modificación del avatar de la rama (`get_file_metadata`). Si es **posterior** a la que figura ahí, leé el avatar actualizado, usalo como fuente principal sobre las reglas guardadas, y avisale a la consultora que las reglas de esa rama pueden estar desactualizadas. Si hay un avatar nuevo en la carpeta PLANTILLAS AVATAR sin regla, avisá también.
 2. **Leer los guiones de tandas anteriores** del mismo cliente (Docs de meses previos en su carpeta y la hoja de seguimiento) para entender su léxico y sus filtros. Si algo que alertás ya aparece en tandas anteriores, avisalo igual pero aclará "ya aparece en tandas anteriores".
 3. **Leer la ficha del estudio** (carpeta "03. Estudios — Fichas, onboarding y feedback"): casos que toma y no toma, zona, tono.
 4. **Cargar las reglas:** `reglas/general.md` (filtros universales; las reglas están en la carpeta `reglas/` de esta skill) y `reglas/<rama>.md` (`art`, `transito`, `laboral`, `familia`, `penal`, `penal_querellante`, `previsional_moratoria`, `previsional_tramite`, `previsional_amparo`). Si la rama no tiene archivo, avisá que falta el filtro de la rama y revisá solo con los universales.
@@ -38,14 +43,14 @@ Cada consultora arma el Doc a su manera: **no uses la posición**. Los de public
 **1. Alertas robustas** (filtros clásicos y universales; valen para todos los estudios):
 - caso **prescripto** o que sugiere que el plazo no importa,
 - **público equivocado de la rama** (por ejemplo, en ART tiene que ser trabajador **en blanco**; las etapas como "sin alta" o "sin denuncia" NO son filtros),
-- **duración**: no debería sobrepasar demasiado los **35 segundos** (estimá por palabras, ver `reglas/general.md`),
+- **duración**: ideal ~35 segundos; es alerta robusta si pasa claramente de **45** (estimá por palabras, ver `reglas/general.md`),
 - **promesas garantizadas** de montos, resultados o plazos,
 - **reglas de plataforma** de la rama (por ejemplo penal),
 - el guion **no deja claro quién puede consultar** (tiene que atraer y también filtrar).
 
 **2. A tener en cuenta (depende del estudio):** casos que algunos estudios toman y otros no (por ejemplo, tránsito con responsable fugado o sin seguro del tercero), o contradicciones con la ficha del estudio. Se avisa como "a tener en cuenta"; la consultora decide según los casos de su cliente.
 
-**3. Generales (solo si son claros):** tono del cliente, estructura (gancho, desarrollo, llamado a la acción), ortografía y claridad. No te detengas en detalles menores.
+**3. Generales (solo si son claros):** del checklist de la guía: lenguaje técnico que el público no entiende, contenido genérico (que serviría para cualquier abogado), caso o historia que parezca inventada ("No inventamos casos": tienen que ser verosímiles y basados en situaciones reales del abogado), falta de gancho o de CTA claro, tono robótico. No te detengas en detalles menores.
 
 Concentrate en los filtros más robustos. No llenes la respuesta de observaciones menores.
 
