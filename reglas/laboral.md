@@ -25,9 +25,9 @@ Etapas: sigue trabajando y está mal registrado, lo empujan a irse, despido sin 
 - La **zona del estudio** si corresponde.
 - El plazo de **2 años** (prescribe), sin cambiarlo.
 
-## Fallas que marca el revisor
+## Alertas que marca el revisor
 
-**De filtro (primero):**
+**De filtro (primero; los clásicos de la rama pesan más que los que dependen del estudio):**
 - Invita a empleados públicos o a fuerzas de seguridad.
 - No deja claro quién puede consultar (mal registrado vs. despedido).
 - Dice que renunciar o firmar un papel cierra todo ("si renunciaste, no podés reclamar") o, al revés, que siempre se puede reclamar sin condiciones.

@@ -19,9 +19,9 @@ Casos: nunca hubo cuota, hay cuota y quiere más, hay cuota y no se paga, embara
 - Que es para quien necesita fijar, cobrar o aumentar una cuota alimentaria.
 - La **zona del estudio** si corresponde.
 
-## Fallas que marca el revisor
+## Alertas que marca el revisor
 
-**De filtro (primero):**
+**De filtro (primero; los clásicos de la rama pesan más que los que dependen del estudio):**
 - Invita a casos fuera de alimentos o de familia directa.
 - No deja claro de qué caso de cuota se trata (fijar, cobrar, aumentar).
 

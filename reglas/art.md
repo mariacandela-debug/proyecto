@@ -8,11 +8,18 @@ Trabajador en relación de dependencia, **en blanco y con ART**, que se accident
 
 Etapas del caso (un guion suele elegir una): accidentado sin denuncia, en tratamiento, denuncia rechazada, alta con porcentaje, alta sin incapacidad o prematura, volvió a trabajar con dolor, ya no está en la empresa, tratamiento que lo dejó peor, tiene abogado y no avanza, tiene una oferta de la ART.
 
+## Filtros clásicos de ART (los que más pesan, valen para todos los estudios)
+
+1. **Trabajador en blanco** (con ART). Es el filtro número uno.
+2. **Caso no prescripto: 2 años.** Si pasaron más de 2 años, el caso está prescripto y no se puede reclamar.
+
+Las **etapas del caso** (sin denuncia, sin alta, en tratamiento, con alta, rechazado) **NO son filtros**: son momentos anteriores. Un guion puede dirigirse a cualquiera de ellas sin que sea una falla.
+
 ## Quién NO es (el guion no debe invitarlos)
 
-- Trabaja en negro.
+- Trabaja en negro. **(filtro clásico)**
+- **Caso prescripto: pasaron más de 2 años.** **(filtro clásico)**
 - Ya cobró la indemnización o firmó un acuerdo (cobrar la ILT durante la licencia NO cuenta como cobro).
-- Tiene un rechazo de hace más de 2 años.
 - Tiene un seguro personal y no ART.
 - Es autónomo o monotributista.
 - Ya tiene abogado (salvo el ángulo "tiene abogado y el caso no avanza").
@@ -26,9 +33,9 @@ Etapas del caso (un guion suele elegir una): accidentado sin denuncia, en tratam
 - Que se cobra **a resultado**, sin adelantos (si el estudio lo permite decir).
 - El plazo de **2 años**, sin cambiarlo ni darlo por vencido o ilimitado.
 
-## Fallas que marca el revisor
+## Alertas que marca el revisor
 
-**De filtro (primero):**
+**De filtro (primero; los clásicos de la rama pesan más que los que dependen del estudio):**
 - No deja claro quién puede consultar.
 - Invita a no registrados, autónomos, monotributistas o a quien ya cobró.
 - Dice o sugiere que el plazo no importa ("no importa cuántos años pasaron").
@@ -51,7 +58,7 @@ Etapas del caso (un guion suele elegir una): accidentado sin denuncia, en tratam
 
 ## A CONFIRMAR
 
-- **Conflicto con el filtro "tiene el alta":** la consultora dijo que el trabajador tiene que "tener el alta y que no pasen más de 2 años desde ese alta". El avatar incluye también a quien está en tratamiento o sin denuncia, y cuenta los 2 años de otra forma (rechazo de más de 2 años). ¿Cuál vale para publicidad?
-- ¿Desde qué fecha se cuentan los 2 años (accidente, alta, rechazo)?
+- RESUELTO: tener el alta o la denuncia NO es un filtro. Los filtros clásicos son trabajador en blanco y caso no prescripto (2 años).
+- ¿Desde qué fecha se cuentan los 2 años (accidente, alta, rechazo)? El revisor solo alerta si el guion contradice el plazo; no lo calcula.
 - Número exacto del plazo para revisar la Comisión Médica.
 - Promesas o palabras prohibidas adicionales.

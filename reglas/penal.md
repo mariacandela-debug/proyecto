@@ -26,7 +26,7 @@ Etapas: todavía no lo imputaron pero sabe que viene, lo denunciaron y le llegó
 - **Filtrar desde el video**: algo como "si no tenés una causa penal abierta, este anuncio no es para vos".
 - Un llamado a la acción que pida **localidad, etapa y hace cuánto empezó la causa**.
 
-## Fallas que marca el revisor
+## Alertas que marca el revisor
 
 **De plataforma (primero):**
 - Segunda persona atribuyendo una situación penal al espectador.

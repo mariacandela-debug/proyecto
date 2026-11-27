@@ -1,0 +1,24 @@
+# Filtros que valen para todos los casos y todos los estudios
+
+> BORRADOR. El revisor **advierte, no corrige**: marca la alerta y la consultora decide. Primero van los filtros robustos, los clásicos de cada rama. Lo que depende de los casos que toma cada estudio es una alerta "a tener en cuenta", no una falla.
+
+## Filtros universales (siempre)
+
+1. **Caso no prescripto.** El guion no puede invitar a casos ya vencidos ni sugerir que el plazo no importa. Plazos de cada rama:
+   - ART: 2 años.
+   - Laboral: 2 años.
+   - Tránsito: en general 3 años ("hay que ver cada caso").
+   - Familia: la cuota a futuro no prescribe; las cuotas atrasadas de más de 2 años pueden perderse.
+2. **Público correcto de la rama.** Por ejemplo, en ART el trabajador tiene que estar **en blanco**. Cada rama tiene sus filtros clásicos en `reglas/<rama>.md`.
+3. **Duración: no sobrepasar demasiado los 35 segundos.** Se estima por palabras de lo que se dice en cámara (gancho, desarrollo y llamados a la acción): unas 2,5 palabras por segundo, es decir unas 90 palabras para 35 segundos. Alertar cuando la estimación pase claramente de ese tiempo (más de ~100 palabras). Es una estimación; la consultora decide.
+4. **Sin promesas garantizadas** de montos, resultados o plazos.
+5. **Datos reales tal cual:** montos y casos reales no se cambian ni se redondean. Nada de datos legales inventados: se marcan "a validar con el abogado".
+
+## Qué es una alerta robusta y qué es una "a tener en cuenta"
+
+- **Robusta:** rompe un filtro clásico o universal (prescripción, público equivocado, duración muy larga, promesa garantizada, regla de plataforma). Va primero.
+- **A tener en cuenta (depende del estudio):** casos que algunos estudios toman y otros no (por ejemplo, tránsito con responsable fugado). Se avisa y la consultora revisa según los casos que toma su cliente.
+
+## Léxico y filtros propios de cada cliente
+
+El revisor mira los **guiones de tandas anteriores** del mismo cliente (Docs de meses previos y la hoja de seguimiento) para entender cómo habla y qué filtros usa. Si algo que alerta ya aparece en guiones anteriores del cliente, lo avisa igual pero aclara "ya aparece en tandas anteriores".

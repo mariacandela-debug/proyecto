@@ -8,11 +8,17 @@ Persona a la que chocaron o atropellaron, con lesiones, daños en el vehículo o
 
 Etapas: recién chocó, la aseguradora hizo una oferta baja (la más fuerte), mediación próxima, chocó hace 1 o 2 años y no reclamó, le apareció un abogado en la guardia, culpa compartida, la indemnización no llega, lo quieren rechazar por un detalle, lo chocó un vehículo de trabajo.
 
-## Quién NO es (el guion no debe invitarlos)
+## Filtro clásico de tránsito (vale para todos los estudios)
 
-- No tiene datos del tercero.
-- **El responsable se fugó.**
-- El tercero no tenía seguro.
+- **Caso no prescripto:** en general 3 años desde el accidente ("hay que ver cada caso").
+
+## Quién NO es (según el avatar)
+
+Lo que depende de los **casos que toma cada estudio** va como **alerta a tener en cuenta**, no como falla: la consultora decide según el interés de su cliente.
+
+- **Alerta (depende del estudio):** no tiene datos del tercero.
+- **Alerta (depende del estudio):** el responsable se fugó.
+- **Alerta (depende del estudio):** el tercero no tenía seguro.
 - Ya firmó un acuerdo.
 - Ya tiene una demanda redactada por otro abogado.
 - Consultas hipotéticas o que solo preguntan montos sin tener un caso.
@@ -24,11 +30,11 @@ Etapas: recién chocó, la aseguradora hizo una oferta baja (la más fuerte), me
 - La **zona del estudio** si corresponde.
 - El plazo general de **3 años** ("en general hay 3 años, pero hay que ver cada caso").
 
-## Fallas que marca el revisor
+## Alertas que marca el revisor
 
-**De filtro (primero):**
-- Invita a quien **no tiene datos del responsable o a quien se fugó** ("el conductor se fue, igual podés cobrar").
-- Invita a quien no tiene seguro del tercero, o a accidentes sin otro vehículo.
+**De filtro (primero; los clásicos de la rama pesan más que los que dependen del estudio):**
+- Invita a un caso ya **prescripto** o sugiere que el plazo no importa (filtro clásico).
+- **A tener en cuenta (depende del estudio):** invita a quien no tiene datos del responsable o a quien se fugó ("el conductor se fue, igual podés cobrar"), a quien no tiene seguro del tercero, o a accidentes sin otro vehículo. Se avisa; la consultora decide según los casos que toma su cliente.
 - No deja claro quién puede consultar.
 
 **De promesa / datos:**
@@ -47,6 +53,6 @@ Etapas: recién chocó, la aseguradora hizo una oferta baja (la más fuerte), me
 
 ## A CONFIRMAR
 
-- ¿Se puede invitar en publicidad a quien se fugó el responsable? (el avatar dice que NO es avatar; el guion de prueba de la Dra. Ibarra lo hace).
+- RESUELTO: invitar a quien se fugó el responsable (o sin datos o sin seguro del tercero) es una **alerta a tener en cuenta**, no una falla. La consultora lo revisa según los casos que tome el estudio.
 - Ángulo de "fondo para víctimas de vehículos no identificados": no está en el avatar.
 - Zona o jurisdicción por estudio.
