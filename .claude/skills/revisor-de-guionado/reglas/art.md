@@ -28,7 +28,7 @@ Las **etapas del caso** (sin denuncia, sin alta, en tratamiento, con alta, recha
 
 ## Qué tiene que dejar a la vista un guion de PUBLICIDAD
 
-- Que es para trabajadores **en blanco** (con ART) que se accidentaron o tienen una enfermedad por el trabajo.
+- Que es para trabajadores **en blanco** (con ART) que se accidentaron o tienen una enfermedad por el trabajo. Puede estar **explícito** ("si trabajás en blanco") o **implícito en el contexto** (rechazo de la ART, alta, secuelas: solo los trabajadores con ART viven eso). Si no lo dice pero el contexto es de ART, es **"a tener en cuenta"**, no alerta robusta; es robusta solo si invita a no registrados.
 - La **zona del estudio** si el cliente la tiene (se toma de la ficha de estudio).
 - Que se cobra **a resultado**, sin adelantos (si el estudio lo permite decir).
 - El plazo de **2 años**, sin cambiarlo ni darlo por vencido o ilimitado.
@@ -59,6 +59,6 @@ Las **etapas del caso** (sin denuncia, sin alta, en tratamiento, con alta, recha
 ## A CONFIRMAR
 
 - RESUELTO: tener el alta o la denuncia NO es un filtro. Los filtros clásicos son trabajador en blanco y caso no prescripto (2 años).
-- ¿Desde qué fecha se cuentan los 2 años (accidente, alta, rechazo)? El revisor solo alerta si el guion contradice el plazo; no lo calcula.
+- Los guiones reales de la consultora cuentan los 2 años **desde el alta** y también "rechazo o minimización en los últimos dos años". El revisor solo alerta si el guion contradice el plazo; no lo calcula. Un guion de ART que diga 3 años es alerta (el plazo de 3 años es de tránsito).
 - Número exacto del plazo para revisar la Comisión Médica.
 - Promesas o palabras prohibidas adicionales.

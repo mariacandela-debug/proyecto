@@ -47,6 +47,8 @@ El guion filtra con: palabras clave del nicho que solo entiende el cliente objet
 
 Una pestaña por mes dentro del mismo archivo ("Mes 1", "Mes 2"...), guiones numerados mes.guion (6.1, 6.2...). Cada guion lleva: número, título, hook, CTA inicial, desarrollo/estructura, cierre, CTA final y copy de redes. Solo alertá si falta alguna de esas partes en un guion publicitario (por ejemplo, sin CTA o sin gancho).
 
-## Atención: diferencia de plazo en ART
+## Plazos (confirmados por la consultora)
 
-El ejemplo publicitario de la guía dice "tenés hasta **3 años** para reclamar" y el híbrido "antes de que pasen los **3 años**", pero el avatar y la consultora hablan de **2 años**. Pendiente de confirmar con la consultora: hasta que lo confirme, el revisor usa 2 años y avisa si un guion de ART dice otro plazo.
+- **ART: 2 años** (los guiones reales de ART dicen "si no pasaron más de dos años desde el alta").
+- **Accidentes de tránsito: 3 años.**
+- Los "3 años" que aparecen en los ejemplos de ART de la guía (publicitario e híbrido) **no valen para ART**: son del plazo de tránsito. Si un guion de ART dice 3 años, es alerta de prescripción.
