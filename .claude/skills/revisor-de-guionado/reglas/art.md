@@ -39,7 +39,9 @@ Las **etapas del caso** (sin denuncia, sin alta, en tratamiento, con alta, recha
 - No deja claro quién puede consultar.
 - Invita a no registrados, autónomos, monotributistas o a quien ya cobró.
 - Dice o sugiere que el plazo no importa ("no importa cuántos años pasaron").
-- Omite la zona del estudio en un guion de publicidad.
+
+**A tener en cuenta (no robustas):**
+- Falta la zona del estudio o "sin abogado" en un guion de publicidad.
 
 **De promesa / datos:**
 - Promete montos, resultados o plazos garantizados.

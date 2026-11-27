@@ -30,7 +30,7 @@ Cada consultora arma el Doc a su manera: **no uses la posición**. Los de public
 ## Pasos
 
 0. **Elegir la pestaña a revisar.** Los Docs tienen una pestaña por mes ("Mes 8 Noviembre"). **Por defecto revisá solo la pestaña del mes actual** (la que corresponde a la fecha de hoy o al mes que indique la consultora) y, si hay duda sobre cuál es, **preguntale** antes de revisar. Las pestañas de meses anteriores se usan solo para conocer el léxico y los filtros del cliente (paso 2). El conector devuelve todas las pestañas juntas: si el resultado es muy grande queda guardado en un archivo; recortá la sección de la pestaña del mes (por sus encabezados) con un script en vez de leer todo.
-1. **Leer el Doc** con el conector de Google Drive. Del encabezado sacá la rama, la consultora, el tono, la zona y el formato.
+1. **Leer el Doc** con el conector de Google Drive. Si el texto parece cortado al final (el último guion queda trunco), bajalo completo con `download_file_content` (solo lectura) antes de revisar. Si el Doc tiene una sola pestaña que no es del mes actual, revisá esa y decilo. Del encabezado sacá la rama, la consultora, el tono, la zona y el formato.
 1b. **Controlar si los avatares cambiaron:** mirá `reglas/fuentes.md` y, con el conector de Drive, consultá la fecha de modificación del avatar de la rama (`get_file_metadata`). Si es **posterior** a la que figura ahí, leé el avatar actualizado, usalo como fuente principal sobre las reglas guardadas, y avisale a la consultora que las reglas de esa rama pueden estar desactualizadas. Si hay un avatar nuevo en la carpeta PLANTILLAS AVATAR sin regla (hoy faltan registro de marcas y amparos de salud; sucesiones y mala praxis tienen reglas provisorias armadas desde guiones reales), leelo, extraé sus filtros clásicos ("Quién NO es", plazos, requisitos) y usalos para esa revisión; avisale a la consultora que esa rama no tiene archivo en `reglas/` todavía y proponé crearlo.
 2. **Leer los guiones de tandas anteriores** del mismo cliente (Docs de meses previos en su carpeta y la hoja de seguimiento) para entender su léxico y sus filtros. Si algo que alertás ya aparece en tandas anteriores, avisalo igual pero aclará "ya aparece en tandas anteriores".
 3. **Leer la ficha del estudio** (carpeta "03. Estudios — Fichas, onboarding y feedback"): casos que toma y no toma, zona, tono.
@@ -47,7 +47,7 @@ Cada consultora arma el Doc a su manera: **no uses la posición**. Los de public
 - **duración**: ideal ~35 segundos; es alerta robusta si pasa claramente de **45** (estimá por palabras, ver `reglas/general.md`),
 - **promesas garantizadas** de montos, resultados o plazos,
 - **reglas de plataforma** de la rama (por ejemplo penal),
-- el guion **no deja claro quién puede consultar** (tiene que atraer y también filtrar).
+- el guion **no deja claro quién puede consultar** (tiene que atraer y también filtrar). Es robusta solo si el guion no da ninguna pista de a quién le habla. Si el contexto lo identifica (por ejemplo, habla de alta o rechazo de la ART) pero falta algún dato como "en blanco", la zona o "sin abogado", es **"a tener en cuenta"**. **La zona del estudio** faltante es siempre "a tener en cuenta".
 
 **2. A tener en cuenta (depende del estudio):** casos que algunos estudios toman y otros no (por ejemplo, tránsito con responsable fugado o sin seguro del tercero), o contradicciones con la ficha del estudio. Se avisa como "a tener en cuenta"; la consultora decide según los casos de su cliente.
 
@@ -58,7 +58,7 @@ Concentrate en los filtros más robustos. No llenes la respuesta de observacione
 ## Formato (por cada guion)
 
 ```
-Guion N (PUBLICIDAD / ORGÁNICO) — Sin alertas | Para revisar
+Guion N (PUBLICIDAD / HÍBRIDO) — Sin alertas robustas | Con alertas robustas
 
 Alertas robustas:
 1. [PRESCRIPCIÓN / PÚBLICO / DURACIÓN / PROMESA / PLATAFORMA] qué dice el guion, por qué alerta y qué tiene que mirar la consultora.
