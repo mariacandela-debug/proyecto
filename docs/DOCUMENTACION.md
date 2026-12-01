@@ -5,7 +5,7 @@
 ## 1. Cómo se configura (una vez, 5 minutos)
 
 1. Abrir Claude Code (claude.ai/code) con la cuenta del DesafIA y el repo del proyecto. La skill está en `.claude/skills/revisor-de-guionado/`.
-2. Conectar Google Drive, solo lectura. La skill lee el Doc del mes, la ficha del estudio y el avatar de la rama.
+2. Conectar Google Drive. La skill solo lee: el Doc del mes, la primera hoja o la ficha del estudio y el avatar de la rama. No escribe ni comenta en ningún Doc. (Sin Drive también anda: se le pega el texto de los guiones en el chat.)
 3. Nada más: no usa Make, n8n, APIs ni servidores. Para usarla con datos reales hace falta la aprobación del jurado y la cuenta que corresponda.
 
 ## 2. Cómo se usa (2 minutos por cliente)
@@ -14,12 +14,12 @@
 2. La skill confirma qué pestaña va a revisar (la del mes más nuevo).
 3. Devuelve:
    - **En el chat:** una línea por guion y un resumen de 3 líneas.
-   - **Un informe con el diseño de LexUp:** cifras arriba, lo más importante, y cada guion con su barra de duración y sus alertas, citando la frase exacta.
+   - **Un informe con el diseño de LexUp:** cifras arriba, lo más importante, y cada guion con sus alertas, citando la frase exacta.
 4. La consultora revisa las alertas y decide qué cambia en el Doc.
 
 Qué marca:
-- **Alertas robustas** (valen para todos los estudios): prescripción, público equivocado, quién consulta, duración de más de 45 s, promesas de un resultado concreto y reglas de plataforma.
-- **A tener en cuenta** (todas, las más importantes primero): lo que depende de cada estudio, montos que no coinciden o datos sin completar, datos legales que el avatar desmiente y estadísticas sin fuente. Las promesas de atención del estudio no se marcan.
+- **Alertas robustas** (valen para todos los estudios): prescripción, público equivocado, quién consulta, promesas de un resultado concreto y reglas de plataforma.
+- **A tener en cuenta** (todas, las más importantes primero): lo que depende de cada estudio, montos que no coinciden o datos sin completar, datos legales que el avatar desmiente y estadísticas sin fuente. También la **duración**: si un guion parece largo (puede pasar los 45 s), lo avisa en una frase, sin contar palabras ni dar segundos exactos, y nunca frena la grabación. Las promesas de atención del estudio no se marcan.
 - **Qué no revisa:** orgánicos, hook ni creatividad.
 
 ## 3. Cómo se mantiene (~1 hora por mes)
