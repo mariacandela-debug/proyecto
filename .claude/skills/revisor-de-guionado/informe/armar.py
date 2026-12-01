@@ -25,6 +25,8 @@ def validar(d):
         if g.get("estado") == "robusta" and not g.get("robustas"):
             errores.append(f"guion {g.get('num')}: estado 'robusta' sin alertas en 'robustas'")
         for a in g.get("robustas") or []:
+            if a.get("tipo") == "DURACIÓN":
+                errores.append(f"guion {g.get('num')}: la duración no es robusta; ponela en 'tener' (sin números)")
             if not a.get("accion"):
                 errores.append(f"guion {g.get('num')}: falta 'accion' en una alerta robusta (qué cambiar y dónde)")
     return errores

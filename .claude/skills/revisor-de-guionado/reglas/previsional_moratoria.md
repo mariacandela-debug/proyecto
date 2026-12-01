@@ -25,7 +25,6 @@ Persona en **etapa prejubilatoria** con años sin aportes o con aportes irregula
 - Dice que "ya no hay nada que hacer" o, al revés, **promete** que se va a jubilar o cuánto va a cobrar (el estudio informa después de revisar).
 - Inventa el costo o las cuotas: lo del avatar es "ronda los $500.000 por año, se paga en cuotas". Marcar "a validar con el abogado" si dice otra cifra.
 - Pide la clave de ANSES en el video (el avatar dice que se arranca con la foto del DNI).
-- Duración mayor a ~35 segundos.
 
 **A tener en cuenta (depende del estudio):** jurisdicción y si el estudio trabaja a distancia.
 

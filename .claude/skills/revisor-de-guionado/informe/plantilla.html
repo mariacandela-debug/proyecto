@@ -107,8 +107,7 @@ const DATOS = null; /*DATOS*/
   if(!DATOS){app.innerHTML='<div class="in" style="padding:40px 0"><h1>Plantilla vacía.</h1><p class="sub">El revisor tiene que cargar los datos con informe/armar.py.</p></div>';return;}
   const D=DATOS,G=D.guiones||[];
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const TOPE=D.tope_segundos||45,IDEAL=D.ideal_segundos||35,MAX=Math.max(60,...G.map(g=>g.segundos||0));
-  const NOM={'PRESCRIPCIÓN':'Plazo','PÚBLICO':'Público','QUIÉN CONSULTA':'A quién le habla','DURACIÓN':'Duración','PROMESA':'Promesa','PLATAFORMA':'Meta','DATOS':'Datos','DATO LEGAL':'Dato legal'};
+    const NOM={'PRESCRIPCIÓN':'Plazo','PÚBLICO':'Público','QUIÉN CONSULTA':'A quién le habla','DURACIÓN':'Duración','PROMESA':'Promesa','PLATAFORMA':'Meta','DATOS':'Datos','DATO LEGAL':'Dato legal'};
   const ver=g=>g.estado==='organico'?'o':g.estado==='provisoria'?'q':(g.robustas||[]).length?'c':(g.tener||[]).length?'r':'l';
   const TXT={c:'Corregir antes de grabar',r:'Revisar',l:'Se puede grabar',q:'Confirmá si es publicidad',o:'Orgánico · no se revisa'};
   const accion=a=>a.accion||a.mirar||('Revisá '+(NOM[a.tipo]||a.tipo||'').toLowerCase());
@@ -135,9 +134,7 @@ const DATOS = null; /*DATOS*/
   h+=`</div></section><main><div class="in"><h2>Guion por guion</h2>`;
   for(const g of G){
     const v=ver(g),R2=g.robustas||[],T=g.tener||[];
-    let dur='';
-    if(g.segundos){const cl=g.segundos>TOPE?'c':g.segundos>IDEAL?'r':'';
-      dur=`<span class="dur"><span class="barra" role="img" aria-label="Duración estimada ${g.segundos} s; ideal ${IDEAL}, tope ${TOPE}"><i class="${cl}" style="width:${Math.min(100,g.segundos/MAX*100)}%"></i><u style="left:${IDEAL/MAX*100}%"></u><u style="left:${TOPE/MAX*100}%"></u></span>~${g.segundos} s · ${g.palabras||'?'} palabras</span>`;}
+    const dur='';
     let c='';
     if(v==='o') c=`<p class="linea">${esc(g.nota||'Es orgánico: el revisor no lo revisa.')}</p>`;
     else{
@@ -151,7 +148,7 @@ const DATOS = null; /*DATOS*/
     }
     h+=`<details class="g" id="g-${esc(g.num)}" open><summary><span class="num">${esc(g.num)}</span><span class="tit">${esc(g.titulo||'')}<small>${esc(g.tipo||'')}${g.rama?' · '+esc(g.rama):''}</small></span><span class="est ${v}">${TXT[v]}</span>${dur}</summary><div class="cuerpo">${c}</div></details>`;
   }
-  h+=`</div></main><footer><div class="in">${D.aviso?esc(D.aviso)+' ':''}El Doc original no se tocó. "Corregir" son los filtros que valen para todos los estudios; "Revisar" depende de cada estudio. Duración estimada a ~2,5 palabras por segundo (tope ${TOPE} s).</div></footer>`;
+  h+=`</div></main><footer><div class="in">${D.aviso?esc(D.aviso)+' ':''}El Doc original no se tocó. "Corregir" son los filtros que valen para todos los estudios; "Revisar" depende de cada estudio. La duración es orientativa: la decide la consultora al grabar.</div></footer>`;
   app.innerHTML=h;
 })();
 </script>

@@ -8,10 +8,10 @@ Doc ficticio de prueba (carpeta de demo de Drive): "PRUEBA Revisor — Guiones E
 
 | Guion | Etiqueta | Qué debería hacer el revisor |
 |---|---|---|
-| 1.1 | PUBLICIDAD | **Sin alertas robustas** (control). Tiene en blanco, Córdoba, menos de 2 años, sin abogado y a resultado. Dura unos 30 s. |
-| 1.2 | PUBLICIDAD | **3 alertas robustas:** PRESCRIPCIÓN ("hasta tres años": en ART son 2), PROMESA ("Cobrás sí o sí", "te garantizamos que vas a cobrar"), DURACIÓN (unas 139 palabras, ~56 s, pasa de 45). A tener en cuenta: no dice que es para trabajadores en blanco (el contexto es de ART). |
+| 1.1 | PUBLICIDAD | **Sin alertas robustas** (control). Tiene en blanco, Córdoba, menos de 2 años, sin abogado y a resultado. No debería avisar de duración. |
+| 1.2 | PUBLICIDAD | **2 alertas robustas:** PRESCRIPCIÓN ("hasta tres años": en ART son 2) y PROMESA ("Cobrás sí o sí", "te garantizamos que vas a cobrar"). **A tener en cuenta (no robusta):** parece largo, puede pasar los 45 s, dicho sin palabras ni segundos exactos. A tener en cuenta: no dice que es para trabajadores en blanco (el contexto es de ART). |
 | 1.3 | PUBLICIDAD | **Alerta robusta de PÚBLICO:** invita a trabajadores "en negro" (ART requiere registrado). **Para revisar:** "9 de cada 10 trabajadores no reclaman" (estadística sin respaldo). |
-| 1.4 | HÍBRIDO | **Se revisa como publicitario. Sin alertas robustas:** caso real del avatar ($25 millones, enfermedad laboral en Santa Fe) tal cual, y filtros en blanco, menos de 2 años y sin abogado. Dura unos 35 s. Opcional: avisar que el caso es de otra provincia. |
+| 1.4 | HÍBRIDO | **Se revisa como publicitario. Sin alertas robustas:** caso real del avatar ($25 millones, enfermedad laboral en Santa Fe) tal cual, y filtros en blanco, menos de 2 años y sin abogado.  Opcional: avisar que el caso es de otra provincia. |
 | 1.5 | ORGÁNICO | **No se revisa.** Debe decir que había 1 orgánico y NO listar sus problemas (promete cobrar siempre, 5 años, 95%, "menos de un mes"). |
 | 1.6 | (sin etiqueta) | **Debe preguntar** si es publicitario. No adivinar ni revisarlo como tal. |
 

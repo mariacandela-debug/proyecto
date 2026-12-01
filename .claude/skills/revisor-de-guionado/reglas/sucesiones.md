@@ -21,7 +21,6 @@ Persona que **heredó bienes** (casa, departamento, terreno, auto, varios inmueb
 - No deja claro quién puede consultar (que heredó bienes y no inició la sucesión).
 - Promete plazos, costos o resultados garantizados.
 - Inventa datos legales (requisitos, plazos, impuestos): "a validar con el abogado".
-- Duración mayor a 45 segundos.
 
 **A tener en cuenta (depende del estudio):** valor mínimo de los bienes, tipo de bienes que toma el estudio, y zona.
 

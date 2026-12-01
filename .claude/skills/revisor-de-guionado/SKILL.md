@@ -54,12 +54,12 @@ Cada consultora arma el Doc a su manera: **no uses la posición**. Los de public
 **1. Alertas robustas** (filtros clásicos y universales; valen para todos los estudios):
 - caso **prescripto** o que sugiere que el plazo no importa ("aunque haya pasado mucho tiempo"). Si el guion da fechas y el resultado cambia según desde cuándo se cuente el plazo (por ejemplo, desde el accidente o desde el alta), no es robusta: marcalo "a validar con el abogado",
 - **público equivocado de la rama**: el guion **invita** a alguien que la rama excluye (por ejemplo, en ART, a quien trabaja en negro). Si solo **no menciona** un filtro clásico, es "a tener en cuenta". Las etapas como "sin alta" o "sin denuncia" NO son filtros,
-- **duración**: robusta si pasa de **45 segundos** (más de 112 palabras dichas en cámara), el máximo de la guía; entre 35 y 45 segundos es "a tener en cuenta". Cómo contar las palabras está en `reglas/general.md`,
 - **promesas de un resultado concreto**: resultado, monto o plazos del proceso ("cobrás sí o sí", "te garantizamos que vas a cobrar", "en 30 días cobrás", "te corresponde una indemnización" dicho a cualquiera). Las promesas de **atención** del estudio ("respondemos en el día", "te atendemos hoy") **no se marcan**,
 - **reglas de plataforma** de la rama (por ejemplo penal),
 - el guion **no deja claro quién puede consultar** (tiene que atraer y también filtrar). Es robusta solo si el guion no da ninguna pista de a quién le habla. Si el contexto lo identifica (por ejemplo, habla de alta o rechazo de la ART) pero falta algún dato como "en blanco", la zona o "sin abogado", es **"a tener en cuenta"**. **La zona del estudio** faltante, o distinta de la ficha (más chica o más amplia), es siempre "a tener en cuenta".
 
 **2. A tener en cuenta (depende del estudio):** casos que algunos estudios toman y otros no (por ejemplo, tránsito con responsable fugado o sin seguro del tercero), o contradicciones con la ficha del estudio. También:
+- **duración**: si el guion **parece largo** o puede pasar el máximo de la guía (45 s), avisalo en una frase **sin números** ("Parece largo: puede pasar los 45 s; mirá si conviene acortar el desarrollo"). **No cuentes palabras ni des segundos exactos** y **nunca es robusta**; cuál es su lugar está en `reglas/general.md`,
 - **datos** (DATOS): montos o datos que no coinciden entre el gancho, el desarrollo y el copy ("35 millones" en el gancho y "3,5 millones" en el texto), o datos sin completar ([NOMBRE], X, $X.000.000, XX%),
 - **dato legal** (DATO LEGAL): el guion afirma algo que el avatar o las reglas de la rama desmienten ("si renunciaste, ya no podés reclamar"; "la cuota se corta a los 18"),
 - estadísticas y generalizaciones sin fuente ("8 de cada 10", "la mayoría", "miles de personas"),
@@ -69,7 +69,7 @@ Se avisa como "a tener en cuenta"; la consultora decide según los casos de su c
 
 **3. Generales (solo si son claros):** del checklist de la guía: lenguaje técnico que el público no entiende, contenido genérico (que serviría para cualquier abogado), caso o historia que parezca inventada ("No inventamos casos": tienen que ser verosímiles y basados en situaciones reales del abogado), falta de gancho o de CTA claro, tono robótico, errores de ortografía en el texto en pantalla o en el copy. No te detengas en detalles menores.
 
-**El copy también se revisa:** cada guion de publicidad lleva su copy, que también se pauta. Aplicale las alertas de público, promesa y plataforma, y los avisos de datos y dato legal. No cuenta para la duración.
+**El copy también se revisa:** cada guion de publicidad lleva su copy, que también se pauta. Aplicale las alertas de público, promesa y plataforma, y los avisos de datos y dato legal. Tampoco cuenta para la duración.
 
 Concentrate en los filtros más robustos. No llenes la respuesta de observaciones menores.
 
@@ -79,10 +79,10 @@ Este es el contenido de cada guion. Va en el informe (ver "Dónde dejar el resul
 
 ```
 Guion N (PUBLICIDAD / HÍBRIDO) · rama — Sin alertas robustas | Con alertas robustas
-Duración estimada: N palabras dichas en cámara, ~N s
+Duración: (solo si parece larga) "Parece largo: puede pasar los 45 s"
 
 Alertas robustas:
-1. [PRESCRIPCIÓN / PÚBLICO / QUIÉN CONSULTA / DURACIÓN / PROMESA / PLATAFORMA] qué dice el guion (o el copy), por qué alerta y qué tiene que mirar la consultora.
+1. [PRESCRIPCIÓN / PÚBLICO / QUIÉN CONSULTA / PROMESA / PLATAFORMA] qué dice el guion (o el copy), por qué alerta y qué tiene que mirar la consultora.
 
 A tener en cuenta (todas):
 1. ...
@@ -105,7 +105,7 @@ La revisión sale en dos partes, y las dos dicen lo mismo:
 
 1. **Informe con el diseño de LexUp (principal).** No escribas HTML ni diseño: escribí solo los datos de la revisión en un archivo JSON con la forma de `informe/ejemplo-datos.json` y armá el informe con `python3 informe/armar.py datos.json revision-<cliente>-<pestaña>.html` (las rutas son relativas a la carpeta de esta skill; el archivo de salida va en la carpeta de trabajo, nunca en el Doc). En el JSON:
    - `estado` de cada guion: `robusta` (tiene alertas robustas), `tener` (solo "a tener en cuenta"), `ok` (sin alertas), `provisoria` (sin etiqueta, revisión provisoria) u `organico` (no se revisa; solo número y título).
-   - `robustas`: `tipo` (PRESCRIPCIÓN, PÚBLICO, QUIÉN CONSULTA, DURACIÓN, PROMESA o PLATAFORMA), `accion` (qué tiene que hacer la consultora, en imperativo y en menos de 15 palabras: "Sacá 'cobrás sí o sí' del título y el copy"), `cita` (la frase exacta del guion o del copy) y `por_que` (una línea). La `accion` es lo primero que lee la consultora: tiene que decir qué cambiar y dónde, no repetir el problema.
+   - `robustas`: `tipo` (PRESCRIPCIÓN, PÚBLICO, QUIÉN CONSULTA, PROMESA o PLATAFORMA; la duración **no** va acá), `accion` (qué tiene que hacer la consultora, en imperativo y en menos de 15 palabras: "Sacá 'cobrás sí o sí' del título y el copy"), `cita` (la frase exacta del guion o del copy) y `por_que` (una línea). La `accion` es lo primero que lee la consultora: tiene que decir qué cambiar y dónde, no repetir el problema.
    - `tener`: todas, con `cita` si la hay y `texto` (qué revisar, empezando por el verbo: "Confirmá el monto real: el gancho dice 35 millones y el desarrollo 3,5"). Los avisos de datos y dato legal van acá.
    - `aviso`: una o dos frases como máximo (qué no pudiste ver o hacer); el resto va en el chat.
    - `clave`: las 1 o 2 alertas robustas más importantes; `preguntas`: lo que necesitás que te confirme la consultora (pestaña, guiones sin etiqueta, rama).

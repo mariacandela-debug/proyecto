@@ -27,7 +27,6 @@ Situaciones: nunca reclamó, haber mal calculado de origen, haber atrasado frent
 - Cobra o pide plata por adelantado: los honorarios son **solo si hay resultado**.
 - Cambia datos reales del estudio ("más de 270 amparos activos y ningún fallo en contra hasta hoy"): se usan tal cual y solo si el estudio los respalda.
 - Inventa datos legales o jurisdicciones: "a validar con el abogado".
-- Duración mayor a ~35 segundos.
 
 **A tener en cuenta (depende del estudio):** jurisdicción que cubre el estudio (por ejemplo "no vivo en Corrientes") y qué caja previsional (IPS, ANSES).
 

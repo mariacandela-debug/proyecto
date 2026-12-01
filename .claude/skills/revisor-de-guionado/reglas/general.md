@@ -10,12 +10,7 @@
    - Tránsito: en general 3 años ("hay que ver cada caso").
    - Familia: la cuota a futuro no prescribe; las cuotas atrasadas de más de 2 años pueden perderse.
 2. **Público correcto de la rama.** Por ejemplo, en ART el trabajador tiene que estar **en blanco**. Cada rama tiene sus filtros clásicos en `reglas/<rama>.md`.
-3. **Duración: ideal alrededor de 35 segundos, máximo 45** (la guía de guionado pide "menos de 45 segundos"). Se estima a unas 2,5 palabras por segundo: unas 88 palabras son 35 segundos y 112 son 45.
-   - **Qué se cuenta:** solo lo que dice la persona en cámara: gancho, CTA inicial, desarrollo, cierre y CTA final.
-   - **Qué no se cuenta:** títulos, indicaciones entre corchetes o paréntesis ([PLANO…], (música)), texto en pantalla y copy.
-   - **Los datos sin completar** que se van a decir ([NOMBRE DE LA EMPRESA], X%) cuentan como se leerían. Las siglas (ART, CABA) cuentan como una palabra.
-   - **Los números se cuentan como se dicen:** "$35.000.000" son cuatro palabras ("treinta y cinco millones").
-   - **Alerta robusta** si pasa de 45 segundos (más de 112 palabras), que es el máximo de la guía de LexUp. **A tener en cuenta** entre 35 y 45 segundos (89 a 112 palabras). En el resultado, decí cuántas palabras contaste. Es una estimación; la consultora decide.
+3. **Duración: orientativa, nunca robusta.** La guía de guionado pide "menos de 45 segundos" y lo ideal ronda los 35, pero **no se cuentan palabras ni se dan segundos exactos**: se estima a ojo, por cuánto texto se dice en cámara (gancho, desarrollo y llamados a la acción; no cuentan títulos, indicaciones de edición, texto en pantalla ni copy). Si el guion **parece largo** o **puede pasar el máximo de 45 segundos**, se marca como **"a tener en cuenta" (para revisar)**, con una frase sin números, por ejemplo: "Parece largo: puede pasar los 45 s. Mirá si conviene acortar el desarrollo." Si es claramente más largo de lo normal, va primero entre los "a tener en cuenta", pero **sigue sin ser robusta** y no frena la grabación. La consultora decide.
 4. **Sin promesas de un resultado concreto.**
    - **Robusta:** promesas de resultado o de monto ("cobrás sí o sí", "te garantizamos que vas a cobrar") y plazos del proceso judicial ("en 30 días cobrás", "tu demanda arranca en menos de quince días"). Solo la consultora, en la conversación, puede levantar esta alerta.
    - **No se marcan:** las promesas de atención del estudio ("respondemos en el día", "te atendemos hoy").
@@ -26,13 +21,13 @@
    - Si un caso coincide con uno del avatar pero el guion lo presenta como del estudio, o le cambia el nombre o el lugar: **a tener en cuenta**, hay que confirmar con el estudio que el caso es suyo.
 
 6. **Estadísticas y frases de impacto sin respaldo** (por ejemplo "8 de cada 10 trabajadores…", "el 80% comete este error", y también generalizaciones como "la mayoría", "casi todos" o "miles de personas"): se marcan **"para revisar"** (a tener en cuenta), no como alerta robusta, aunque el estudio las use seguido. La consultora decide si el dato es real.
-7. **Duración:** la alerta vale aunque el cliente use ese gancho o frase seguido: se marca para que la consultora lo revise.
+7. **Duración:** si el cliente usa seguido un guion largo, se marca igual como "a tener en cuenta", pero sin dramatizar.
 8. **Invitar no es lo mismo que no mencionar.** Si el guion **invita** explícitamente a alguien que la rama excluye, es alerta robusta (público equivocado). Si solo **no menciona** un filtro clásico (en blanco, antigüedad, zona, sin abogado), es "a tener en cuenta".
 
 ## Qué es una alerta robusta y qué es una "a tener en cuenta"
 
 
-- **Robusta:** rompe un filtro clásico o universal (prescripción, público equivocado, duración muy larga, promesa garantizada, regla de plataforma). Va primero.
+- **Robusta:** rompe un filtro clásico o universal (prescripción, público equivocado, promesa garantizada, regla de plataforma). Va primero.
 - **A tener en cuenta (depende del estudio):** casos que algunos estudios toman y otros no (por ejemplo, tránsito con responsable fugado). Se avisa y la consultora revisa según los casos que toma su cliente.
 
 ## Léxico y filtros propios de cada cliente

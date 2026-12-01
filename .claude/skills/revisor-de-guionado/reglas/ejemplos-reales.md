@@ -8,7 +8,7 @@
 - **Filtran desde el contexto de la ART** (rechazo, alta antes de tiempo, secuelas, estudios médicos de la obra social, testigos, denuncia). No siempre dicen la palabra "en blanco".
 - **Filtro explícito de plazo y abogado** cuando corresponde: "en los últimos dos años y no tenés abogado".
 - Hablan en lenguaje del trabajador. Cierran con un CTA directo ("escribinos", "mandanos un mensaje").
-- Duración real: 7.6 (~65 s) y 7.8 (~59 s) pasan los 45 s de la guía; 7.7 (~44 s) no. La consultora decide si el umbral aplica.
+- Duración: 7.6 y 7.8 son más largos que el máximo de 45 s de la guía; 7.7 no. Es un "a tener en cuenta" y la consultora decide.
 
 ## 7.6 (híbrido)
 

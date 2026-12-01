@@ -5,8 +5,6 @@
   "pestana": "Mes 1",
   "consultora": "Consultora DEMO",
   "fecha": "30/11/2026",
-  "tope_segundos": 45,
-  "ideal_segundos": 35,
   "aviso": "Solo advierte, no corrige: el texto del Doc no se tocó. Reglas de ART al día (avatar sin cambios). Sin ficha del estudio ni tandas anteriores: es un Doc de prueba.",
   "clave": [
     {
@@ -28,8 +26,6 @@
       "rama": "ART",
       "titulo": "Un rechazo no cierra tu caso",
       "estado": "ok",
-      "palabras": 76,
-      "segundos": 30,
       "por_que_ok": "Tiene los cuatro filtros: en blanco, zona, plazo de 2 años y sin abogado."
     },
     {
@@ -38,8 +34,6 @@
       "rama": "ART",
       "titulo": "Cobrás sí o sí",
       "estado": "robusta",
-      "palabras": 139,
-      "segundos": 56,
       "robustas": [
         {
           "tipo": "PROMESA",
@@ -54,16 +48,12 @@
           "por_que": "En ART el plazo es de 2 años; los 3 años son de tránsito.",
           "mirar": "El CTA inicial.",
           "accion": "Cambiá \"tres años\" por \"dos años\" en el CTA inicial"
-        },
-        {
-          "tipo": "DURACIÓN",
-          "cita": "139 palabras dichas en cámara",
-          "por_que": "Unos 56 segundos: pasa el tope de 45.",
-          "mirar": "El desarrollo, que es lo que más pesa.",
-          "accion": "Recortá unas 27 palabras del desarrollo (de 56 s a menos de 45)"
         }
       ],
       "tener": [
+        {
+          "texto": "Parece largo: puede pasar los 45 s. Mirá si conviene acortar el desarrollo, que es lo que más pesa."
+        },
         {
           "cita": "Si tuviste un accidente laboral",
           "texto": "No dice \"en blanco\". El contexto de ART lo sugiere, pero la frase es amplia."
@@ -80,8 +70,6 @@
       "rama": "ART",
       "titulo": "Aunque no te hayan registrado",
       "estado": "robusta",
-      "palabras": 69,
-      "segundos": 28,
       "robustas": [
         {
           "tipo": "PÚBLICO",
@@ -107,8 +95,6 @@
       "rama": "ART",
       "titulo": "De no cobrar nada a $25 millones",
       "estado": "tener",
-      "palabras": 88,
-      "segundos": 35,
       "por_que_ok": "El CTA inicial filtra completo y el monto coincide en todo el guion.",
       "tener": [
         {
@@ -128,13 +114,11 @@
       "rama": "ART",
       "titulo": "¿La ART te dio el alta y seguís con dolor?",
       "estado": "provisoria",
-      "palabras": 92,
-      "segundos": 37,
       "nota": "Vale solo si me confirmás que es de publicidad.",
       "por_que_ok": "Tiene filtros de público y un CTA para consultar.",
       "tener": [
         {
-          "texto": "Dura unos 37 segundos: un poco más que el ideal de 35."
+          "texto": "Parece algo largo: puede pasar los 35 s ideales. Mirá si conviene acortarlo."
         }
       ]
     }

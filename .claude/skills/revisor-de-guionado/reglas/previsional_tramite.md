@@ -24,7 +24,6 @@ Persona **en edad de jubilarse o muy cerca**, que **tiene los aportes o está po
 - Sugiere que se puede "corregir después" (el avatar dice que corregir después de aprobado el expediente es mucho más difícil que revisarlo antes).
 - Pide la clave de ANSES en el video (se arranca con la foto del DNI).
 - Inventa requisitos, edades o regímenes: "a validar con el abogado".
-- Duración mayor a ~35 segundos.
 
 **A tener en cuenta (depende del estudio):** jurisdicciones y regímenes que cubre cada estudio (docentes, provinciales).
 
