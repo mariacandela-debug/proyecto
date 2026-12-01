@@ -21,6 +21,15 @@ Etapas: todavía no lo imputaron pero sabe que viene, lo denunciaron y le llegó
 - Usar **palabras comunes** ("querían darle diez años de cárcel" y no "la fiscalía pedía").
 - Edad, sexo, nivel socioeconómico y dispositivo se configuran en el administrador de anuncios, **no se dicen en el guion**.
 
+### Casos límite de plataforma (a validar con la política de Meta)
+
+- **Permitida:** la frase de filtro "Si no tenés una causa penal abierta, este anuncio no es para vos". Excluye y no le atribuye una situación a nadie, así que no es alerta de plataforma.
+- **Permitido:** hablar de "un hombre", "alguien de tu familia" o "un familiar" ("Cuando alguien de la familia tiene una causa penal…").
+- **A tener en cuenta (zona gris):** segunda persona sobre un familiar ("¿A tu hijo lo citaron a declarar?") y menciones indirectas de violencia ("una pelea que terminó mal").
+- **A tener en cuenta:** decir que "hay tiempo" a alguien que ya fue citado a declarar. La citación a indagatoria es una etapa urgente: validar con el abogado cómo decirlo.
+- **Frase de filtro:** se usa solo la frase actual ("Si no tenés una causa penal abierta, este anuncio no es para vos"). No se proponen variantes hasta que LexUp las confirme.
+- **Alerta de plataforma:** segunda persona que le atribuye la situación al espectador ("¿Te denunciaron por…?", "Si te acusaron de…") y mencionar abuso o violencia de forma directa en publicidad.
+
 ## Qué tiene que dejar a la vista un guion de PUBLICIDAD
 
 - **Filtrar desde el video**: algo como "si no tenés una causa penal abierta, este anuncio no es para vos".

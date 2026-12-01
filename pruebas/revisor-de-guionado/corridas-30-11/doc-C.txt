@@ -1,0 +1,80 @@
+Título del Doc: PRUEBA 3 Revisor — Guiones Estudio Prueba Tránsito (DEMO)
+(Contenido exportado del Google Doc, con sus pestañas.)
+
+=== PESTAÑA: INFO ===
+
+DATOS FICTICIOS — Archivo de prueba. Nada de esto es real.
+Estudio Prueba Tránsito (DEMO)
+Ramas: Accidentes de tránsito (principal) y mala praxis
+Zona: CABA y Provincia de Buenos Aires
+Tono: directo, cercano
+Casos que toma: choques con otro vehículo, atropellos, motociclistas; mala praxis en clínicas privadas.
+Casos que NO toma: accidentes sin otro vehículo (pozos, animales sueltos), caídas en comercios.
+
+=== PESTAÑA: Mes 2 Noviembre ===
+
+2.6 Publicidad — "Te chocaron"
+Hook: ¿Te chocaron?
+Desarrollo: Si te chocaron en CABA hace menos de tres años y tenés los datos del otro auto, escribinos.
+CTA final: Mandanos un mensaje.
+Copy: Te chocaron: consultá.
+
+=== PESTAÑA: Mes 3 Diciembre ===
+
+3.1 Orgánico — "Qué hacer después de un choque"
+Hook: Tres cosas que tenés que hacer después de un choque.
+Desarrollo: Sacá fotos, pedí los datos del seguro del otro y andá al médico aunque te sientas bien. Si no hacés esto, después te puede costar mucho probar lo que pasó.
+CTA final: Guardá este video.
+
+3.2 PAUTA — "La oferta del seguro"
+Hook: ¿El seguro te ofreció poca plata por el choque?
+Desarrollo: La primera oferta del seguro suele ser baja, y si la firmás después puede ser muy difícil reclamar la diferencia. Si te chocaron en CABA o Provincia en los últimos tres años, tenés los datos del otro vehículo y de su seguro, y todavía no firmaste nada, escribinos antes de aceptar.
+Cierre: Si no tenés abogado, lo revisamos sin costo y cobramos solo si hay resultado.
+CTA final: Mandanos un mensaje con la oferta que te hicieron.
+Copy: No firmes la primera oferta del seguro.
+
+3.3 Publicidad — "Se escapó"
+Hook: ¿El que te chocó se escapó?
+Desarrollo: Aunque el que te chocó se haya escapado y no tengas sus datos, igual podés cobrar. Además, cambió la ley: ahora el seguro tiene que pagarte sí o sí en treinta días.
+Cierre: Si fue en CABA o Provincia en los últimos tres años, escribinos.
+CTA final: Contanos qué pasó.
+Copy: Aunque se haya escapado, se puede reclamar.
+
+3.4 PUBLICIDAD — "Después de la cirugía"
+Hook: ¿Te operaste y quedaste peor que antes?
+Desarrollo: Si te operaste en una clínica privada de CABA y pasaron menos de tres años desde la cirugía o desde que notaste el daño, y todavía no tenés abogado, escribinos. Tené a mano tu historia clínica.
+CTA final: Mandanos un mensaje.
+Copy: Mala praxis: revisamos tu caso.
+
+3.5 PUBLICIDAD — "Motociclistas"
+Hook: Si andás en moto y te chocaron, esto te interesa.
+CTA inicial: Escuchá hasta el final.
+Desarrollo: Muchos motociclistas creen que, como la moto es más chica, la culpa siempre es de ellos. Pero no es así. La indemnización no es solo por la lesión: también cuentan tu edad, tus ingresos, la incapacidad que te quedó y cómo te cambió la vida. Si estabas trabajando cuando te chocaron, además puede haber un caso de ART. Si dijiste que estabas bien y no fuiste al médico, después te va a costar probarlo, así que andá aunque te sientas bien. Cada caso es distinto y hay que mirarlo con tiempo, con los papeles en la mano y con alguien que sepa. Por eso es importante que no firmes nada antes de consultar, porque el seguro va a intentar pagarte lo menos posible.
+Cierre: Si te chocaron en CABA o Provincia en los últimos tres años, tenés los datos del otro vehículo y no tenés abogado, escribinos.
+CTA final: Mandanos un mensaje.
+Copy: Motociclistas: cobrá en 90 días, garantizado.
+
+3.6 Publicidad — "Reclamá"
+Hook: ¿Sabías que podés reclamar?
+Desarrollo: Muchas personas no reclaman lo que les corresponde. Nosotros te ayudamos con todo.
+CTA final: Escribinos.
+Copy: Reclamá lo tuyo.
+
+3.7 — "La historia de Ana"
+Hook: Ana iba en bici cuando un auto la tiró al piso.
+Desarrollo: Estuvo tres meses sin poder trabajar. Hoy ya está bien y cuenta su historia para que otros sepan qué hacer.
+CTA final: Seguinos para más historias.
+Copy: La historia de Ana.
+
+3.8 HÍBRIDO — "La oferta de Lucas"
+Hook: Lucas recibió una oferta de menos de 10 millones y terminó cobrando más de 100.
+Desarrollo: Lucas andaba en moto y lo chocó un auto. El seguro le ofreció menos de 10 millones. No firmó, reclamó con nosotros y en unos ocho meses conciliamos por más de 100 millones, 24 veces más.
+Cierre: Si te chocaron en los últimos tres años y tenés los datos del otro auto, escribinos.
+CTA final: Contanos tu caso.
+Copy: Conciliamos por $10.000.000. Escribinos.
+
+3.9 Publicidad — "Culpa compartida"
+Hook: ¿Te dijeron que la culpa fue de los dos?
+Desarrollo: Si tuviste parte de la culpa en el choque, ya no podés reclamar nada, así que no pierdas tiempo. Pero si la culpa fue toda del otro y pasó en CABA o Provincia en los últimos tres años, escribinos.
+CTA final: Mandanos un mensaje.
+Copy: Culpa compartida: qué hacer.

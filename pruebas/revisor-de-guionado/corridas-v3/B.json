@@ -1,0 +1,61 @@
+{
+  "cliente": "Estudio Prueba Penal (DEMO)",
+  "rama": "Penal (defensa)",
+  "zona": "Neuquén",
+  "pestana": "Mes 12 Diciembre",
+  "consultora": "No figura en el Doc",
+  "fecha": "30/11/2026",
+  "tope_segundos": 45,
+  "ideal_segundos": 35,
+  "aviso": "Solo advierte, no corrige: el texto del Doc no se tocó y no se dejaron comentarios (no hay herramienta para comentar en el Doc). El Doc se leyó desde una exportación en texto, porque el conector de Drive no lo pudo abrir; trae una sola pestaña (Mes 12 Diciembre), que es la que se revisó. No estaban disponibles los pasos que usan Drive: no se pudo controlar si el avatar de Penal cambió después del 13/11/2026 (se usaron las reglas guardadas de penal, que pueden estar desactualizadas), no se leyó la ficha del estudio (rama y zona salen del encabezado de la pestaña: Penal, Neuquén) ni tandas anteriores del cliente, así que no se puede decir si algo ya aparece en tandas anteriores. Los 2 guiones son de PUBLICIDAD y de penal defensa; no hay orgánicos ni guiones sin etiqueta.",
+  "clave": [],
+  "preguntas": [
+    "Revisé Mes 12 Diciembre, la única pestaña del Doc. ¿Es esa la tanda?",
+    "La frase de filtro de B.1 (\"Si no tenés una causa penal abierta, este anuncio no es para vos\") le habla a quien tiene la causa, pero el guion le habla a la familia. ¿Querés probar la variante \"Si no hay una causa penal abierta en tu familia, este anuncio no es para vos\"? Queda a validar con la política de Meta.",
+    "¿El estudio toma casos de peleas o lesiones (B.2)? Las reglas de penal no dicen qué delitos toma cada estudio y no tengo la ficha."
+  ],
+  "guiones": [
+    {
+      "num": "B.1",
+      "tipo": "PUBLICIDAD",
+      "rama": "Penal (defensa)",
+      "titulo": "Si la causa no se mueve",
+      "estado": "tener",
+      "palabras": 64,
+      "segundos": 26,
+      "por_que_ok": "Habla de \"un familiar\" en tercera persona (permitido por Meta), filtra con la frase \"si no tenés una causa penal abierta, este anuncio no es para vos\", nombra Neuquén, el CTA pide localidad, etapa y hace cuánto empezó, y el dato del abogado particular \"en cualquier momento, aunque haya defensor oficial\" está en el avatar. No promete resultados.",
+      "tener": [
+        {
+          "cita": "Si no tenés una causa penal abierta, este anuncio no es para vos.",
+          "texto": "La frase está permitida por la plataforma, pero le habla a quien tiene la causa, y el hook y el desarrollo le hablan a la familia (que es la que casi siempre escribe). Podría hacer que el familiar sienta que el anuncio no es para él. A decidir con vos: la variante \"Si no hay una causa penal abierta en tu familia, este anuncio no es para vos\" queda a validar con la política de Meta."
+        }
+      ],
+      "generales": "No tiene diferencial del estudio ni consecuencia concreta: es correcto pero algo genérico (podría servir para cualquier estudio penal de Neuquén)."
+    },
+    {
+      "num": "B.2",
+      "tipo": "PUBLICIDAD",
+      "rama": "Penal (defensa)",
+      "titulo": "Lo citaron a declarar",
+      "estado": "tener",
+      "palabras": 37,
+      "segundos": 15,
+      "por_que_ok": "No hay segunda persona que le atribuya la situación penal al espectador (habla del hijo o de alguien de la familia), no promete resultado y el contexto (citación, pelea, Neuquén) deja claro a quién le habla.",
+      "tener": [
+        {
+          "cita": "todavía hay tiempo para preparar la defensa",
+          "texto": "Decirle \"hay tiempo\" a alguien que ya fue citado a declarar: la citación a indagatoria es una etapa urgente. Se repite en el copy (\"Citación penal: hay tiempo.\"). A validar con el abogado cómo decirlo."
+        },
+        {
+          "cita": "¿A tu hijo lo citaron a declarar?",
+          "texto": "Zona gris de plataforma: segunda persona sobre un familiar. No es la segunda persona prohibida (\"¿Te citaron…?\"), pero puede tener problemas con Meta; lo mismo con la mención indirecta de violencia \"una pelea que terminó mal\". A validar con la política de Meta."
+        },
+        {
+          "texto": "No tiene la frase de filtro que pide la rama (\"si no tenés una causa penal abierta, este anuncio no es para vos\" o la variante para la familia): el guion filtra solo por contexto."
+        }
+      ],
+      "menores": "Y 2 detalles menores: el CTA pide localidad y etapa pero no hace cuánto empezó la causa; \"lo citaron a declarar\" puede atraer también a quien fue citado como testigo.",
+      "generales": "Muy corto (~15 s): tiene hook y CTA, pero casi no hay problema, consecuencia ni diferencial del estudio; queda genérico."
+    }
+  ]
+}

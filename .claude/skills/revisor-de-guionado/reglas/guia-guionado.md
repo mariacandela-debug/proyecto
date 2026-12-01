@@ -45,7 +45,7 @@ El guion filtra con: palabras clave del nicho que solo entiende el cliente objet
 
 ## Formato del Doc (cada consultora lo maneja distinto: NO alertar por el formato)
 
-Una pestaña por mes dentro del mismo archivo ("Mes 1", "Mes 2"...), guiones numerados mes.guion (6.1, 6.2...). Cada guion lleva: número, título, hook, CTA inicial, desarrollo/estructura, cierre, CTA final y copy de redes. Solo alertá si falta alguna de esas partes en un guion publicitario (por ejemplo, sin CTA o sin gancho).
+Una pestaña por mes dentro del mismo archivo ("Mes 1", "Mes 2"...), guiones numerados mes.guion (6.1, 6.2...). Cada guion lleva: número, título, hook, CTA inicial, desarrollo/estructura, cierre, CTA final y copy de redes. Solo alertá si a un guion publicitario le falta el gancho o el CTA para consultar; que falten el CTA inicial o un cierre aparte no es alerta (como mucho, una línea en Generales).
 
 ## Plazos (confirmados por la consultora)
 

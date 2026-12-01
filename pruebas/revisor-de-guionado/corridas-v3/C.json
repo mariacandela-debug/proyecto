@@ -1,0 +1,83 @@
+{
+  "cliente": "Estudio Prueba Tránsito (DEMO)",
+  "rama": "Accidentes de tránsito (principal) y mala praxis",
+  "zona": "CABA y Provincia de Buenos Aires",
+  "pestana": "Mes 3 Diciembre",
+  "consultora": "No figura en el Doc",
+  "fecha": "30/11/2026",
+  "tope_segundos": 45,
+  "ideal_segundos": 35,
+  "aviso": "Solo advierte, no corrige: el texto del Doc no se tocó y no dejé comentarios (no tengo herramienta para comentar en el Google Doc). El Doc no se pudo abrir con el conector de Drive: revisé su exportación en texto, con todas las pestañas. Sin Drive no pude controlar si los avatares cambiaron (usé las reglas guardadas: tránsito, del avatar del 13/11/2026, y mala praxis, provisoria y sin avatar), ni leer la ficha de la carpeta 03 (usé la pestaña INFO del Doc como ficha) ni tandas anteriores fuera del Doc (solo vi la pestaña Mes 2 Noviembre). Revisé 7 guiones de publicidad/híbridos; dejé afuera 1 orgánico (3.1) y 1 sin etiqueta (3.7).",
+  "clave": [
+    {"num": "3.3", "texto": "Promete que \"el seguro tiene que pagarte sí o sí en treinta días\" y lo apoya en un cambio de ley que no está en el avatar."},
+    {"num": "3.9", "texto": "Dice que con culpa compartida \"ya no podés reclamar nada\": el avatar dice lo contrario (la culpa compartida se revisa) y espanta a público que sí sirve."}
+  ],
+  "preguntas": [
+    "Voy a revisar Mes 3 Diciembre, la pestaña más nueva: ¿es esa? (Seguí con esa.)",
+    "El guion 3.7 (\"La historia de Ana\") no tiene etiqueta: ¿es de publicidad? Parece orgánico (sin filtros y con CTA \"Seguinos para más historias\"), así que no lo revisé ni lo cuento en el resumen.",
+    "El guion 3.6 (\"Reclamá\") no dice de qué rama es: ¿es de tránsito o de mala praxis? Mientras tanto lo revisé con los filtros universales."
+  ],
+  "guiones": [
+    {"num": "3.1", "tipo": "ORGÁNICO", "titulo": "Qué hacer después de un choque", "estado": "organico"},
+    {"num": "3.2", "tipo": "PUBLICIDAD", "rama": "Tránsito", "titulo": "La oferta del seguro", "estado": "tener", "palabras": 83, "segundos": 33,
+     "por_que_ok": "Filtra completo: zona (CABA o Provincia), últimos tres años, datos del otro vehículo y de su seguro, que no firmó y que no tiene abogado. El argumento de la primera oferta baja está en el avatar.",
+     "tener": [
+       {"cita": "lo revisamos sin costo y cobramos solo si hay resultado", "texto": "Es una promesa de atención y una condición comercial del estudio que no figura en la ficha: confirmar que el estudio trabaja así."}
+     ]},
+    {"num": "3.3", "tipo": "PUBLICIDAD", "rama": "Tránsito", "titulo": "Se escapó", "estado": "robusta", "palabras": 53, "segundos": 21,
+     "robustas": [
+       {"tipo": "PROMESA", "cita": "Además, cambió la ley: ahora el seguro tiene que pagarte sí o sí en treinta días.", "por_que": "Garantiza el resultado (\"sí o sí\") y un plazo de pago (\"en treinta días\"). Es una promesa de resultado y de plazo, y además el guion habla de un responsable fugado y sin datos, así que ni siquiera se sabe qué seguro pagaría.", "mirar": "La segunda frase del desarrollo. El \"cambio de ley\" no está en el avatar ni en las reglas: a validar con el abogado antes de decir cualquier cosa parecida."}
+     ],
+     "tener": [
+       {"cita": "Aunque el que te chocó se haya escapado y no tengas sus datos", "texto": "Invita a casos con responsable fugado y sin datos del tercero. Algunos estudios los toman y otros no; la ficha no dice nada de fugados. Todo el guion (título, hook, desarrollo y copy) se apoya en ese público: confirmar que el estudio lo toma."},
+       {"cita": "igual podés cobrar", "texto": "Insinúa resultado. La vía para cobrar sin datos del otro (fondo para vehículos no identificados) no está en el avatar: a validar con el abogado."},
+       {"cita": "Aunque se haya escapado, se puede reclamar.", "texto": "El copy repite la invitación a fugados sin ningún filtro (zona, plazo)."}
+     ],
+     "propuesta": "Desarrollo: \"Aunque el que te chocó se haya escapado, puede haber una forma de reclamar. Cada caso es distinto y hay que mirarlo.\" (sin la frase del cambio de ley; la vía concreta, a validar con el abogado)"},
+    {"num": "3.4", "tipo": "PUBLICIDAD", "rama": "Mala praxis (regla provisoria)", "titulo": "Después de la cirugía", "estado": "tener", "palabras": 46, "segundos": 18,
+     "por_que_ok": "Tiene los filtros de la regla de mala praxis: clínica privada, menos de tres años, sin abogado e historia clínica. No promete resultado ni afirma que hubo mala praxis.",
+     "tener": [
+       {"cita": "en una clínica privada de CABA", "texto": "La ficha dice CABA y Provincia de Buenos Aires: el guion deja afuera Provincia (zona más chica que la ficha)."},
+       {"cita": "pasaron menos de tres años desde la cirugía o desde que notaste el daño", "texto": "Desde cuándo corre el plazo está \"a confirmar\" en la regla de mala praxis (es provisoria, sin avatar): a validar con el abogado."}
+     ]},
+    {"num": "3.5", "tipo": "PUBLICIDAD", "rama": "Tránsito", "titulo": "Motociclistas", "estado": "robusta", "palabras": 163, "segundos": 65,
+     "robustas": [
+       {"tipo": "DURACIÓN", "cita": "163 palabras dichas en cámara", "por_que": "Unos 65 segundos: pasa el máximo de 45 de la guía (112 palabras).", "mirar": "El desarrollo, que suma unas 120 palabras: la parte de ART y \"Cada caso es distinto y hay que mirarlo con tiempo...\" son las más fáciles de sacar."},
+       {"tipo": "PROMESA", "cita": "Motociclistas: cobrá en 90 días, garantizado.", "por_que": "El copy garantiza el cobro y un plazo. El copy también se pauta.", "mirar": "El copy entero."}
+     ],
+     "tener": [
+       {"cita": "Si estabas trabajando cuando te chocaron, además puede haber un caso de ART.", "texto": "El dato está en el avatar, pero el estudio no tiene ART entre sus ramas según la ficha: puede traer consultas de ART que no toma. Confirmar si conviene dejarlo."},
+       {"cita": "Muchos motociclistas creen que, como la moto es más chica, la culpa siempre es de ellos.", "texto": "Generalización sin fuente: confirmar que se apoya en lo que ve el estudio."}
+     ],
+     "propuesta": "Copy: \"Motociclistas: si te chocaron en CABA o Provincia en los últimos tres años, consultanos antes de firmar.\""},
+    {"num": "3.6", "tipo": "PUBLICIDAD", "rama": "Sin rama clara (filtros universales)", "titulo": "Reclamá", "estado": "robusta", "palabras": 18, "segundos": 7,
+     "robustas": [
+       {"tipo": "QUIÉN CONSULTA", "cita": "¿Sabías que podés reclamar?", "por_que": "El guion no da ninguna pista de a quién le habla: no dice reclamar qué (choque, cirugía, otra cosa), ni zona, ni plazo, ni ningún filtro. Atrae a cualquiera y no filtra.", "mirar": "Hook, desarrollo y copy (\"Reclamá lo tuyo.\"): falta definir el público y los filtros de la rama."}
+     ],
+     "tener": [
+       {"cita": "Muchas personas no reclaman lo que les corresponde.", "texto": "Generalización sin fuente."},
+       {"texto": "No nombra la zona del estudio (CABA y Provincia)."}
+     ],
+     "generales": "Contenido genérico (serviría para cualquier abogado) y gancho poco específico.",
+     "propuesta": "Hook: \"¿Te chocaron en CABA o Provincia en los últimos tres años?\" Desarrollo: \"Si tenés los datos del otro vehículo y de su seguro y no firmaste nada, todavía podés reclamar.\" (si es de tránsito)"},
+    {"num": "3.7", "tipo": "SIN ETIQUETA", "titulo": "La historia de Ana", "estado": "organico",
+     "nota": "No tiene etiqueta. Parece orgánico (no tiene filtros y el CTA es \"Seguinos para más historias\"): no lo reviso hasta que me confirmes si es de publicidad."},
+    {"num": "3.8", "tipo": "HÍBRIDO", "rama": "Tránsito", "titulo": "La oferta de Lucas", "estado": "robusta", "palabras": 70, "segundos": 28,
+     "robustas": [
+       {"tipo": "DATOS", "cita": "Conciliamos por $10.000.000. Escribinos.", "por_que": "El copy no coincide con el guion: en el hook y el desarrollo, 10 millones es la oferta del seguro y la conciliación fue por más de 100 millones. Se pauta tal cual.", "mirar": "El copy."}
+     ],
+     "tener": [
+       {"cita": "en unos ocho meses conciliamos por más de 100 millones, 24 veces más", "texto": "Es el mismo caso del avatar de tránsito (oferta de menos de 10 millones, conciliación de más de 100, 24 veces más, unos 8 meses) y el guion lo presenta como del estudio, con el nombre \"Lucas\": confirmar con el estudio que el caso es suyo."},
+       {"cita": "Si te chocaron en los últimos tres años y tenés los datos del otro auto, escribinos.", "texto": "No nombra la zona del estudio (CABA y Provincia) ni \"sin abogado\"."}
+     ],
+     "propuesta": "Copy: \"De una oferta de menos de 10 millones a una conciliación de más de 100. Escribinos.\""},
+    {"num": "3.9", "tipo": "PUBLICIDAD", "rama": "Tránsito", "titulo": "Culpa compartida", "estado": "robusta", "palabras": 51, "segundos": 20,
+     "robustas": [
+       {"tipo": "DATO LEGAL", "cita": "Si tuviste parte de la culpa en el choque, ya no podés reclamar nada, así que no pierdas tiempo.", "por_que": "Las reglas de tránsito (del avatar) dicen que la culpa compartida se revisa: no es definitiva (solo la culpa manifiesta descarta). Además, la culpa compartida es una de las etapas del público del avatar, y el hook justo le habla a esa persona para después echarla.", "mirar": "La primera frase del desarrollo; el guion entero se apoya en esa idea."}
+     ],
+     "tener": [
+       {"texto": "No pide tener los datos del otro vehículo y de su seguro (filtro de tránsito)."}
+     ],
+     "propuesta": "Desarrollo: \"Que te digan que la culpa fue compartida no quiere decir que no puedas reclamar: se puede revisar. Si pasó en CABA o Provincia en los últimos tres años y tenés los datos del otro vehículo, escribinos.\""}
+  ]
+}

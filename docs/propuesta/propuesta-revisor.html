@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revisor de guionado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+/* VOICE: directa, de agencia, frases cortas en rioplatense; se expone en vivo.
+   IDEA: el guion pasa por un filtro: las consultas que no califican quedan afuera antes de grabar.
+   PICTURE: enjambre de consultas que se separa con el filtro; el Doc del mes marcado con tinta ámbar.
+   COLOUR and TYPE: marca LexUp — negro #0D0D0D, ámbar #F6AE1C, blanco; Montserrat 500–900.
+   LAYOUT: hojas de pantalla completa que se apilan; una escena fijada que muestra cómo revisa. */
+:root{
+  --negro:#0D0D0D;--sup:#1C1C1C;--osc:#262626;--apagado:#2E2E2E;
+  --am:#F6AE1C;--bl:#FFFFFF;--gris:#A3A3A3;--gris2:#5A5A5A;--crema:#F0EEE9;--rojo:#E8604C;
+  --f:"Montserrat","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--negro);color:var(--bl);font-family:var(--f);font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--am);color:var(--negro)}
+*{box-sizing:border-box;min-width:0}
+button{font-family:inherit}
+.hoja{position:relative;background:var(--bg);color:var(--fg);padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:clamp(56px,7.5vh,110px)}
+.hoja>.in{max-width:1680px;margin:0 auto;position:relative}
+.negro{--bg:var(--negro);--fg:var(--bl)}.amarillo{--bg:var(--am);--fg:var(--negro)}.blanco{--bg:var(--bl);--fg:var(--negro)}
+h1,h2{font-weight:900;letter-spacing:-.03em;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,9.4vw,184px)}
+h2{font-size:clamp(40px,6vw,120px)}
+h3,h4,p{margin:0}
+.lead{font-size:clamp(19px,1.8vw,34px);line-height:1.42;max-width:36ch}
+.txt{font-size:clamp(17px,1.4vw,26px);line-height:1.5;max-width:52ch}
+.nota{font-size:clamp(14px,1.05vw,20px);color:var(--gris);line-height:1.5}
+.amarillo .nota,.blanco .nota{color:var(--gris2)}
+.acento{color:var(--am)}
+
+@media (min-width:900px) and (min-height:680px){
+  .apila .hoja:not(.pin){position:sticky;top:0;min-height:100vh;display:flex;align-items:center}
+  .apila .hoja:not(.pin)>.in{width:100%}
+  .apila .hoja:not(#inicio){border-radius:28px 28px 0 0}
+  .apila .hoja::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--osc,0);pointer-events:none;border-radius:inherit;z-index:5}
+}
+
+/* entradas escalonadas */
+.pre{opacity:0;transform:translateY(24px)}
+.mueve{transition:opacity .7s var(--ease),transform .9s var(--ease)}
+/* split de letras (técnica de Bruma) */
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em;white-space:nowrap}
+.split .l{display:inline-block;transform:translateY(110%);transition:transform .7s var(--ease);transition-delay:calc(var(--i)*18ms)}
+.split.abre .l{transform:none}
+
+
+/* odómetro (técnica de Bruma) */
+.odo{display:inline-flex;align-items:baseline;font-variant-numeric:tabular-nums}
+.odo .s{display:inline-block;height:1.05em;overflow:hidden;line-height:1.05em;vertical-align:bottom}
+.odo .t{display:flex;flex-direction:column;transition:transform .9s var(--ease);will-change:transform}
+.odo .t span{height:1.05em;display:block}
+
+/* barra superior */
+.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,7vh,100px)}
+.logo{display:flex;align-items:stretch;gap:10px;font-weight:900;font-size:26px;line-height:.92;letter-spacing:-.02em}
+.logo svg{width:12px;height:auto;flex:none}
+.logo b{display:block;font-weight:900}
+.logo .p{color:var(--am)}
+
+/* portada */
+.portada .in{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.portada .lead{margin-top:clamp(28px,4vh,52px)}
+.acciones{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:clamp(28px,4vh,52px)}
+.iman{padding:16px;margin:-16px;display:inline-flex}
+.cta{font:800 clamp(16px,1.2vw,20px)/1 var(--f);border:0;border-radius:999px;background:var(--am);color:var(--negro);padding:20px 30px;min-height:56px;cursor:pointer;display:inline-flex;gap:12px;align-items:center;transition:transform .35s var(--ease),background-color .2s ease}
+.cta svg{width:22px}
+.cta:active{scale:.97}
+@media (hover:hover) and (pointer:fine){.cta:hover{background:#ffc040}}
+.firma{color:var(--gris);font-size:clamp(14px,1.05vw,20px)}
+.flecha-hero{width:clamp(56px,6vw,120px);height:clamp(420px,72vh,900px);align-self:stretch;transform-origin:50% 100%;animation:crece 1.6s var(--ease-io) .3s both}
+@keyframes crece{from{transform:scaleY(0)}to{transform:none}}
+.flecha-hero path{fill:var(--am)}
+
+/* enjambre de consultas */
+.consultas .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,80px);align-items:center}
+.consultas h2{font-size:clamp(38px,4.8vw,92px)}
+.consultas .txt{margin-top:24px}
+.toggle{display:inline-flex;background:var(--sup);border-radius:999px;padding:6px;margin-top:clamp(28px,4vh,48px);gap:4px}
+.toggle button{font:700 clamp(14px,1.05vw,18px)/1 var(--f);border:0;border-radius:999px;padding:14px 20px;min-height:48px;background:transparent;color:var(--gris);cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .16s var(--ease)}
+.toggle button:active{transform:scale(.97)}
+.toggle button[aria-pressed=true]{background:var(--am);color:var(--negro)}
+.leyenda{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font-size:clamp(14px,1vw,18px);font-weight:600}
+.leyenda span{display:inline-flex;align-items:center;gap:10px}
+.leyenda i{width:16px;height:16px;border-radius:50%;background:var(--am)}
+.leyenda i.no{background:#6E6E6E}
+.campo{position:relative;height:clamp(360px,64vh,700px);background:#111;border-radius:28px;overflow:hidden;cursor:grab;touch-action:none}
+.campo:active{cursor:grabbing}
+.campo canvas{position:absolute;inset:0;width:100%;height:100%;filter:url(#goo)}
+.campo .muro{position:absolute;top:0;bottom:0;width:6px;background:var(--am);left:50%;transform:scaleY(0);transform-origin:50% 0;transition:transform .7s var(--ease-io)}
+.campo.filtro .muro{transform:none}
+
+/* recorrido */
+.pasos{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:clamp(48px,7vh,90px)}
+.pasos .rot{font-weight:600;font-size:clamp(14px,1.25vw,23px)}
+.r1{grid-column:span 2;color:var(--am)}.r2{grid-column:span 4;color:var(--gris)}.r3{grid-column:span 2;color:var(--rojo)}
+.paso{background:#141414;color:var(--apagado);min-height:clamp(72px,7vw,132px);display:grid;place-items:center;font-weight:700;font-size:clamp(12px,1.15vw,22px);text-align:center;padding:8px;transition:background-color .35s ease,color .35s ease}
+.paso.on{background:var(--sup);color:var(--bl)}
+.paso.ve.on{background:#141414;color:var(--am);outline:3px dashed var(--am);outline-offset:-3px}
+.paso.mal.on{background:#1d1110;color:var(--rojo)}
+.problema .txt{margin-top:clamp(36px,6vh,72px)}
+
+/* números */
+.cifras{display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,80px);margin-top:clamp(40px,6vh,80px)}
+.cifra b{display:block;font-weight:900;font-size:clamp(52px,6.2vw,120px);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.cifra>span{display:block;font-size:clamp(15px,1.3vw,26px);margin-top:10px;max-width:17ch;line-height:1.35}
+.pierde{background:var(--negro);color:var(--bl);margin-top:clamp(40px,6vh,80px);padding:clamp(28px,3vw,56px);display:grid;gap:14px}
+.pierde strong{font-weight:800;font-size:clamp(24px,2.8vw,52px);letter-spacing:-.02em;line-height:1.12}
+.pierde .monto{color:var(--am);white-space:nowrap}
+
+/* motivos */
+.motivos{display:grid;gap:12px;margin-top:clamp(28px,4.5vh,56px)}
+.motivo{background:var(--sup);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:clamp(18px,2.6vh,34px) clamp(22px,2.6vw,50px);align-items:center}
+.motivo b{color:var(--am);font-weight:800;font-size:clamp(22px,2.1vw,40px);letter-spacing:-.01em;line-height:1.15}
+.motivo span{font-size:clamp(15px,1.3vw,25px);line-height:1.45}
+
+/* propuesta */
+.propuesta h2{font-size:clamp(56px,7.6vw,150px)}
+.propuesta .lead{margin-top:28px;max-width:44ch}
+.piezas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,80px);margin-top:clamp(44px,6vh,90px);align-items:start}
+.pieza i{display:block;width:24px;height:var(--h);margin-top:calc(var(--hm,200px) - var(--h));background:var(--am);margin-bottom:28px;transform-origin:50% 100%;transition:transform 1s var(--ease)}
+.pieza.pre i{opacity:1;transform:scaleY(0)}
+.pieza h3{font-weight:800;font-size:clamp(23px,2.1vw,40px);letter-spacing:-.015em;line-height:1.1;margin:0 0 14px}
+.pieza p{font-size:clamp(15px,1.2vw,23px);line-height:1.45}
+.flujo{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:clamp(32px,5vh,60px);font-weight:700;font-size:clamp(14px,1.1vw,20px)}
+.flujo span{background:var(--crema);padding:12px 18px}
+.flujo span.ella{background:var(--negro);color:var(--bl)}
+.flujo svg{width:34px;flex:none}
+
+/* documento (compartido por la escena y la demo) */
+.doc{background:var(--bl);color:var(--negro)}
+.doc header{background:#F3F2EF;padding:16px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--gris2);font-weight:600}
+.doc .cuerpo{padding:22px 24px 24px}
+.doc h3{font-weight:800;font-size:clamp(19px,1.5vw,27px);letter-spacing:-.01em;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.etq{font-size:13px;font-weight:800;padding:6px 10px;background:var(--negro);color:var(--am)}
+.etq.org{background:#DDD;color:#555}.etq.sin{background:#fff;color:#C33;outline:2px dashed #C33}
+.doc .texto{margin-top:16px;font-size:clamp(15px,1.12vw,19px);line-height:1.62;transition:opacity .4s ease}
+.doc.apagado .texto{opacity:.35}
+.mk{background-image:linear-gradient(var(--am),var(--am));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .55s var(--ease);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 2px;margin:0 -2px}
+.mk.t{background-image:linear-gradient(#F6E3B8,#F6E3B8)}
+.mk.on{background-size:100% 100%}
+.mk.t.on{box-shadow:inset 0 -3px 0 var(--negro)}
+.medidor{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;background:linear-gradient(#EEE,#EEE) top/100% 2px no-repeat;font-size:14px;font-weight:700;color:var(--gris2)}
+.medidor b{color:var(--negro);transition:color .3s ease}
+.medidor b.pasa{color:#C33}
+
+/* salida de alertas */
+.salida{background:var(--sup);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.salida.espera{opacity:.25;transform:translateY(12px)}
+.salida header{background:var(--am);color:var(--negro);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;flex-wrap:wrap}
+.salida header b{font-weight:800;font-size:clamp(17px,1.35vw,23px)}
+.salida header span{font-weight:700;font-size:14px}
+.lista{padding:18px 24px 24px;display:grid;gap:12px;align-content:start}
+.lista h4{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--gris)}
+.al{background:var(--osc);padding:14px 16px;font-size:clamp(14px,1.02vw,17px);line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .45s var(--ease)}
+.al.ve{opacity:1;transform:none}
+.al .tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 8px;margin-right:8px;background:var(--am);color:var(--negro)}
+.al.t .tag{background:transparent;color:var(--am);box-shadow:inset 0 0 0 2px var(--am)}
+.al q{font-weight:700;color:var(--bl)}
+.al.prop{background:transparent;box-shadow:inset 0 0 0 2px #4A4A4A}
+.al.prop em{display:block;font-style:normal;color:var(--gris);font-size:13px;margin-bottom:6px}
+.al.ok{background:transparent;color:#CFCFCF}
+.vuela{position:fixed;z-index:60;pointer-events:none;background:var(--am);color:var(--negro);font:800 12px/1 var(--f);padding:7px 10px;border-radius:999px;white-space:nowrap}
+
+/* escena fijada: cómo revisa */
+.pin{padding:0}
+.pin .riel-scroll{height:520vh;position:relative}
+.escenario{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,2.4vh,28px);padding:clamp(28px,5vh,64px) max(24px,env(safe-area-inset-right,0px)) clamp(24px,4vh,48px) max(24px,env(safe-area-inset-left,0px));max-width:1728px;margin:0 auto}
+.esc-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.esc-cab h2{font-size:clamp(34px,4.4vw,84px)}
+.paso-txt{margin-top:14px;font-size:clamp(17px,1.5vw,28px);font-weight:700;color:var(--am);min-height:1.4em;line-height:1.3}
+.paso-txt .split{display:inline}
+.avance{display:flex;gap:8px;align-items:flex-end;height:clamp(60px,9vh,110px)}
+.avance i{width:14px;background:var(--apagado);height:var(--h);transform-origin:50% 100%;transition:background-color .3s ease}
+.avance i.on{background:var(--am)}
+.esc-cuerpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,2vw,36px);min-height:0}
+.esc-cuerpo .doc,.esc-cuerpo .salida{overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.esc-cuerpo .lista{overflow:auto;flex:1;scroll-behavior:smooth}
+
+/* demo interactiva */
+.proto .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.6vh,40px)}
+.elige{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.elige span{font-weight:600;color:var(--gris);font-size:clamp(15px,1.15vw,21px);margin-right:6px}
+.chip{font:700 clamp(15px,1.08vw,19px)/1 var(--f);border:0;border-radius:999px;padding:14px 20px;min-height:48px;background:#333;color:var(--bl);cursor:pointer;transition:transform .16s var(--ease),background-color .2s ease,color .2s ease}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--am);color:var(--negro)}
+@media (hover:hover) and (pointer:fine){.chip:hover:not([aria-pressed="true"]){background:#444}}
+.escena{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,2vw,36px);align-items:start}
+.demo-pie{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.btn{font:700 16px/1 var(--f);border:0;background:none;color:var(--am);padding:14px 0;min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+
+/* alertas robustas */
+.robustas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,80px);margin-top:clamp(32px,5vh,60px)}
+.rob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:clamp(18px,2.2vh,28px) 0;background:linear-gradient(var(--negro),var(--negro)) top left/var(--w,0%) 4px no-repeat;transition:background-size 1s var(--ease)}
+.rob.vis{--w:100%}
+.rob b{font-weight:900;font-size:clamp(21px,1.9vw,36px);letter-spacing:-.02em;line-height:1.08}
+.rob p{font-size:clamp(14px,1.1vw,21px);line-height:1.45}
+.tener{background:var(--negro);color:var(--bl);margin-top:clamp(24px,4vh,44px);padding:clamp(22px,2.2vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start}
+.tener b{font-weight:800;font-size:clamp(20px,1.8vw,34px);letter-spacing:-.015em;line-height:1.1;color:var(--am)}
+.tener ul{margin:0;padding-left:1.1em;display:grid;gap:8px;font-size:clamp(14px,1.1vw,21px);line-height:1.45}
+
+/* ramas con imagen que aparece (hover reveal) */
+.ramas{margin-top:clamp(32px,5vh,60px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,80px)}
+.rama{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:baseline;padding:clamp(14px,1.8vh,22px) 12px;margin:0 -12px;transition:background-color .25s ease,color .25s ease}
+.rama b{font-weight:800;font-size:clamp(18px,1.6vw,30px);letter-spacing:-.015em;line-height:1.12}
+.rama b small{display:block;font-size:13px;font-weight:700;color:var(--am);letter-spacing:0;margin-top:4px}
+.rama p{font-size:clamp(13px,1vw,18px);line-height:1.45;color:#CFCFCF}
+@media (hover:hover) and (pointer:fine){.rama:hover{background:var(--am);color:var(--negro)}.rama:hover p,.rama:hover small{color:var(--negro)}}
+.disco{position:fixed;left:0;top:0;z-index:40;width:clamp(150px,13vw,220px);aspect-ratio:1;pointer-events:none;display:grid;place-items:center;transform:translate(-300px,-300px)}
+.disco div{width:100%;height:100%;border-radius:50%;background:var(--bl);color:var(--negro);display:grid;place-items:center;text-align:center;padding:18px;clip-path:circle(0% at 50% 50%);transition:clip-path .4s var(--ease)}
+.disco.on div{clip-path:circle(50% at 50% 50%)}
+.disco b{font-weight:900;font-size:clamp(24px,2.2vw,40px);letter-spacing:-.03em;line-height:1}
+.ramas+.nota{margin-top:24px;max-width:92ch}
+
+/* límites */
+.limites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vh,64px)}
+.limite{background:var(--crema);padding:clamp(24px,2.4vw,44px) clamp(24px,2.6vw,48px);box-shadow:inset 16px 0 0 var(--am);padding-left:clamp(44px,3.4vw,64px)}
+.limite b{display:block;font-weight:800;font-size:clamp(22px,2vw,40px);letter-spacing:-.015em;line-height:1.15}
+.limite p{font-size:clamp(15px,1.25vw,24px);line-height:1.45;margin-top:12px}
+.limites+.nota{margin-top:24px}
+
+/* prueba */
+.prueba-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.marcador{font-weight:900;font-size:clamp(80px,11vw,220px);letter-spacing:-.04em;line-height:.85;color:var(--am);white-space:nowrap}
+.marcador small{font-size:.32em;color:var(--bl);letter-spacing:-.02em}
+.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(32px,5vh,60px)}
+.caso{background:var(--sup);padding:clamp(20px,2vw,32px);display:grid;gap:10px;align-content:start}
+.caso .cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.caso .cab b{font-weight:900;font-size:clamp(24px,2.1vw,40px)}
+.caso .cab span{font-size:13px;font-weight:800;padding:5px 9px;background:var(--osc);color:var(--gris)}
+.caso p{font-size:clamp(14px,1.05vw,19px);line-height:1.45}
+.caso .ok{color:var(--am);font-weight:800;font-size:clamp(14px,1.05vw,19px)}
+.ajuste{margin-top:22px;max-width:84ch}
+
+/* calculadora */
+.palancas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,40px);margin-top:clamp(32px,5vh,60px)}
+.palanca{padding:clamp(24px,2.6vw,48px);display:flex;flex-direction:column;gap:14px}
+.palanca.n{background:var(--negro);color:var(--bl)}.palanca.b{background:var(--bl);color:var(--negro)}
+.palanca h3{font-weight:800;font-size:clamp(23px,2vw,38px);letter-spacing:-.015em}
+.palanca label{display:flex;justify-content:space-between;gap:12px;font-size:clamp(14px,1.05vw,20px);font-weight:600}
+.palanca label output{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.palanca input[type=range]{width:100%;accent-color:var(--am);height:32px}
+.palanca.b input[type=range]{accent-color:var(--negro)}
+.palanca .grande{font-weight:900;font-size:clamp(32px,3.6vw,66px);letter-spacing:-.03em;line-height:1.05;margin-top:8px}
+.palanca .grande .odo{white-space:nowrap}
+.palanca.n .grande{color:var(--am)}
+.palanca .det{font-weight:700;font-size:clamp(16px,1.4vw,27px);line-height:1.4}
+.supuestos{margin-top:22px;font-size:clamp(13px,1vw,19px);max-width:100ch;line-height:1.5}
+
+/* piloto */
+.meses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(36px,5vh,64px);align-items:start}
+.mes i{display:block;height:var(--h);margin-top:calc(140px - var(--h));background:var(--am);margin-bottom:22px;transform-origin:50% 100%;transition:transform 1s var(--ease)}
+.mes.pre{opacity:1;transform:none}.mes.pre i{transform:scaleY(0)}
+.mes b{display:block;font-weight:800;font-size:clamp(24px,2.1vw,40px)}
+.mes p{color:#CFCFCF;font-size:clamp(15px,1.2vw,23px);line-height:1.45;margin-top:10px}
+.exito{background:var(--sup);margin-top:clamp(32px,5vh,60px);padding:clamp(24px,2.4vw,40px);display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);align-items:start}
+.exito>span{font-weight:700;color:var(--am);font-size:clamp(16px,1.3vw,26px);align-self:start}
+.exito b{display:block;font-weight:900;font-size:clamp(24px,2.1vw,40px);letter-spacing:-.02em}
+.exito div span{display:block;color:var(--gris);font-size:clamp(13px,1.05vw,20px);margin-top:6px;line-height:1.4}
+.despues{margin-top:22px}
+
+/* cierre */
+.cierre .in{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.cierre h2{font-size:clamp(50px,7.6vw,148px)}
+.cierre .marca{display:flex;align-items:center;gap:20px;margin-top:clamp(36px,6vh,80px);flex-wrap:wrap}
+.cierre .marca .logo{font-size:44px;gap:14px}.cierre .marca .logo svg{width:18px}
+.cierre .marca>b{font-weight:900;font-size:clamp(28px,3vw,44px);color:var(--am)}
+.cierre .nota{margin-top:clamp(32px,5vh,64px)}
+.cierre .flecha-hero{animation:none;transform:scaleY(var(--fin,0));transition:transform 1.4s var(--ease-io)}
+
+/* guía lateral */
+.guia{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));top:calc(env(safe-area-inset-top,0px) + 18px);width:10px;z-index:30;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.guia.ve{opacity:1}
+.guia .riel{position:absolute;inset:0;background:rgba(128,128,128,.25);border-radius:6px}
+.guia .sube{position:absolute;left:0;right:0;bottom:0;height:100%;transform-origin:50% 100%;transform:scaleY(var(--p,0));background:var(--am);border-radius:6px}
+.guia svg{position:absolute;left:-8px;width:26px;bottom:calc(var(--p,0)*100% - 6px)}
+.guia svg path{fill:var(--am)}
+
+
+/* informe */
+.inf-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end}
+.inf-lista{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:clamp(16px,1.25vw,23px);line-height:1.45}
+.inf-lista b{font-weight:800}
+.inf-marco{margin-top:clamp(24px,4vh,48px);background:var(--negro);border-radius:22px;padding:10px;height:min(58vh,620px)}
+.inf-marco iframe{width:100%;height:100%;border:0;border-radius:14px;background:var(--negro);display:block}
+#impacto .actores{margin-top:clamp(20px,3vh,40px)}
+#impacto .actor i{margin-bottom:14px;height:var(--h);margin-top:calc(60px - var(--h))}
+.cita-fin{margin:0}
+.cita-fin p{font-weight:900;font-size:clamp(46px,5.6vw,108px);letter-spacing:-.035em;line-height:1;margin:0;max-width:16ch;text-wrap:balance}
+.cita-fin footer{margin-top:clamp(18px,2.4vh,30px);font-weight:700;font-size:clamp(16px,1.4vw,26px);color:var(--gris)}
+/* modo corto */
+@media (max-width:760px){#c-corto{display:none}}
+body.corto .hoja:not([data-pitch]):not(.extra){display:none}
+.indice .resp{font:800 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);padding:14px 14px 6px}
+#c-corto[aria-pressed=true]{background:var(--am);color:var(--negro)}
+.piso.costo{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,3.5vh,48px)}
+.piso.costo b{font-size:clamp(28px,2.7vw,54px)}
+.calcimp{margin-top:16px;font-size:clamp(14px,1.05vw,19px);color:#BDBDBD;line-height:1.5;max-width:120ch}
+.calcimp .fb{color:var(--bl);font-weight:800}
+@media (max-width:1100px){.piso.costo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.inf-cab,.piso.costo{grid-template-columns:1fr}.inf-marco{height:70vh}}
+/* controles de presentación */
+.control{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:4px;background:#161616;color:var(--bl);border-radius:999px;padding:6px;font-size:14px;font-weight:700;transition:opacity .3s ease,transform .3s var(--ease)}
+.control button{font:700 14px/1 var(--f);border:0;background:transparent;color:var(--bl);min-width:44px;min-height:44px;border-radius:999px;cursor:pointer;padding:0 12px;transition:background-color .2s ease,transform .16s var(--ease)}
+.control button:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.control button:hover{background:#2A2A2A}}
+.control .cuenta{font-variant-numeric:tabular-nums;padding:0 6px;min-width:13ch;text-align:center;white-space:nowrap}
+.control .cuenta b{color:var(--am)}
+.control button[aria-pressed=true]{background:var(--am);color:var(--negro)}
+@media (hover:hover) and (pointer:fine){body.quieto .control:not(:hover):not(:focus-within){opacity:0;transform:translateY(8px)}}
+body.presenta.quieto{cursor:none}
+.indice{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:76px;z-index:55;background:#161616;color:var(--bl);border-radius:24px;padding:10px;width:min(360px,calc(100vw - 32px));max-height:min(70vh,640px);overflow:auto;display:grid;gap:2px;opacity:0;transform:translateY(8px) scale(.98);transform-origin:0 100%;pointer-events:none;transition:opacity .2s ease,transform .2s var(--ease)}
+.indice.on{opacity:1;transform:none;pointer-events:auto}
+.indice button{font:600 15px/1.25 var(--f);text-align:left;border:0;background:transparent;color:#DDD;padding:12px 14px;border-radius:14px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.indice button span{color:var(--gris);font-variant-numeric:tabular-nums}
+.indice button[aria-current=true]{background:var(--am);color:var(--negro)}
+.indice button[aria-current=true] span{color:var(--negro)}
+@media (hover:hover) and (pointer:fine){.indice button:not([aria-current=true]):hover{background:#262626}}
+.notas{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 68px);z-index:45;width:min(760px,calc(100vw - 32px));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--bl);color:var(--negro);border-radius:20px;padding:16px 22px;font-size:clamp(15px,1.1vw,19px);line-height:1.45;font-weight:600;transition:opacity .25s ease,transform .3s var(--ease)}
+.notas.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.notas b{display:block;font-size:13px;color:var(--gris2);margin-bottom:4px}
+.negra{position:fixed;inset:0;z-index:90;background:#000;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.negra.on{opacity:1;pointer-events:auto;cursor:none}
+.atajos{font-size:13px;color:var(--gris);padding:10px 14px 4px}
+
+
+/* docs reales */
+.reales-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,56px);margin-top:clamp(32px,5vh,60px);align-items:start}
+.formula{background:var(--negro);color:var(--bl);padding:clamp(24px,2.6vw,44px);display:grid;gap:18px}
+.formula h3{font-weight:800;font-size:clamp(20px,1.7vw,32px);letter-spacing:-.015em;color:var(--am)}
+.piezas-f{display:flex;flex-wrap:wrap;gap:8px}
+.piezas-f span{background:var(--osc);padding:12px 14px;font-weight:800;font-size:clamp(14px,1.15vw,21px)}
+.piezas-f .fin{background:var(--am);color:var(--negro)}
+.formula p{font-size:clamp(16px,1.3vw,24px);line-height:1.45;font-weight:600}
+.formula small{font-size:clamp(13px,.95vw,17px);color:var(--gris)}
+.hallazgos{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,2.4vh,28px)}
+.hallazgos li{display:grid;gap:6px;padding-left:22px;box-shadow:inset 6px 0 0 var(--negro)}
+.hallazgos b{font-weight:900;font-size:clamp(21px,1.9vw,36px);letter-spacing:-.02em;line-height:1.08}
+.hallazgos span{font-size:clamp(15px,1.2vw,22px);line-height:1.45}
+.reales .nota{margin-top:24px;max-width:90ch}
+
+/* qué cambia */
+.comp{width:100%;border-collapse:collapse;margin-top:clamp(28px,4.5vh,56px)}
+.comp thead th{text-align:left;font-weight:700;font-size:clamp(14px,1.05vw,19px);color:var(--gris2);padding:0 20px 14px 0}
+.comp thead th:last-child{color:var(--negro)}
+.comp tbody tr{border-top:2px solid #ECEAE5}
+.comp tbody th{text-align:left;font-weight:800;font-size:clamp(17px,1.45vw,27px);letter-spacing:-.01em;padding:clamp(14px,2.1vh,24px) 20px clamp(14px,2.1vh,24px) 0;width:22%;vertical-align:top}
+.comp td{font-size:clamp(15px,1.25vw,23px);line-height:1.4;padding:clamp(14px,2.1vh,24px) 20px clamp(14px,2.1vh,24px) 0;vertical-align:top;width:39%}
+.comp td:nth-of-type(1){color:var(--gris2)}
+.comp td:nth-of-type(2){font-weight:700;box-shadow:inset 6px 0 0 var(--am);padding-left:20px}
+.comp thead th:last-child{padding-left:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* impacto por actor */
+.actores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,80px);margin-top:clamp(36px,5vh,70px);align-items:start}
+.actor i{display:block;width:24px;background:var(--am);margin-bottom:24px;transform-origin:50% 100%;transition:transform 1s var(--ease)}
+.actor.pre i{opacity:1;transform:scaleY(0)}
+.actor b{display:block;font-weight:800;font-size:clamp(24px,2.2vw,42px);letter-spacing:-.015em;margin-bottom:12px}
+.actor p{font-size:clamp(15px,1.25vw,24px);line-height:1.45;color:#D6D6D6}
+.piso{background:var(--sup);margin-top:clamp(32px,5vh,64px);padding:clamp(24px,2.4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px)}
+.piso b{display:block;font-weight:900;font-size:clamp(36px,4vw,76px);letter-spacing:-.03em;line-height:1;color:var(--am);white-space:nowrap}
+.piso div>span{display:block;margin-top:10px;font-size:clamp(14px,1.1vw,21px);color:#D6D6D6;line-height:1.4}
+
+/* cierre: pedido */
+.pedido{margin-top:clamp(24px,3.6vh,44px);font-weight:700}
+
+/* preguntas */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vh,30px) clamp(28px,4vw,80px);margin-top:clamp(32px,5vh,60px)}
+.q{display:grid;gap:8px}
+.q b{font-weight:800;font-size:clamp(19px,1.6vw,30px);letter-spacing:-.015em;line-height:1.15}
+.q p{font-size:clamp(14px,1.12vw,21px);line-height:1.45;color:#333}
+
+@media (max-width:1100px){
+  .escena,.consultas .in{grid-template-columns:minmax(0,1fr)}
+  .casos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .robustas,.ramas{grid-template-columns:minmax(0,1fr)}
+  .reales-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .esc-cuerpo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+  .esc-cab{grid-template-columns:1fr}.avance{display:none}
+  .esc-cuerpo .doc .texto{font-size:14px;line-height:1.5;margin-top:10px}
+  .esc-cuerpo .doc header{display:none}
+  .esc-cuerpo .doc .cuerpo{padding:14px 16px;overflow:hidden}
+  .esc-cuerpo .salida header{padding:12px 16px}
+  .esc-cuerpo .lista{padding:12px 16px}
+}
+@media (max-width:760px){
+  .portada .in,.cierre .in,.prueba-cab{grid-template-columns:1fr}
+  .flecha-hero{display:none}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pasos .rot{display:none}
+  .motivo,.rob,.rama{grid-template-columns:1fr;gap:8px}
+  .piezas{grid-template-columns:1fr;gap:36px}
+  .pieza i{height:14px!important;width:60px}
+  .casos{grid-template-columns:1fr}
+  .tener{grid-template-columns:1fr}
+  .palancas,.limites,.meses{grid-template-columns:1fr}
+  .mes i{height:12px!important}
+  .exito{grid-template-columns:1fr}
+  .actores,.piso,.faq{grid-template-columns:1fr}
+  .actor i{height:14px!important;width:60px}
+  .comp thead{display:none}
+  .comp tbody tr{display:grid;padding:14px 0}
+  .comp tbody th,.comp td{width:auto;padding:4px 0}
+  .comp td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--gris2);margin-bottom:2px}
+  .comp td:nth-of-type(2){padding-left:14px;margin-top:6px}
+  .guia{width:6px;right:6px}.guia svg{width:16px;left:-5px}
+  .control .cuenta{min-width:0}.control .nom{display:none}
+  .campo{height:min(62svh,460px)}
+  .esc-cab h2{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .flecha-hero{animation:none!important}
+  .pre{opacity:1;transform:none}
+  .split .l{transform:none;transition:none}
+  .mueve,.pieza i,.mes i,.actor i,.salida,.al,.mk,.odo .t,.rob,.disco div{transition:opacity .2s ease!important}
+  .pieza.pre i,.mes.pre i,.actor.pre i{transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></defs></svg>
+
+<div class="guia" id="guia" aria-hidden="true"><div class="riel"></div><div class="sube"></div><svg viewBox="0 0 34 26"><path d="M17 0 L34 26 H0 Z"/></svg></div>
+<div class="disco" id="disco" aria-hidden="true"><div><b id="disco-t"></b></div></div>
+
+<main class="apila" id="hojas">
+
+<section class="hoja negro portada" id="inicio" data-pitch data-nom="Portada" data-nota="Presentate como consultora y decí la idea en una frase: un revisor que avisa qué no filtra antes de grabar.">
+  <div class="in">
+    <div>
+      <div class="barra">
+        <div class="logo" aria-label="LexUp"><svg viewBox="0 0 34 170" preserveAspectRatio="none"><path fill="#F6AE1C" d="M17 0 L34 26 H22 V170 H12 V26 H0 Z"/></svg><div><b>LEX</b><b>UP<span class="p">.</span></b></div></div>
+        <p class="nota">Concurso de innovación LexUp 2026</p>
+      </div>
+      <h1 class="split" data-split>Ningún guion sale sin filtro.</h1>
+      <p class="lead pre mueve">Revisor de guionado: un asistente que lee los guiones publicitarios del mes y le avisa a la consultora qué no filtra, antes de grabar.</p>
+      <div class="acciones pre mueve">
+        <span class="iman" id="iman"><button class="cta" type="button" id="ir-demo">Ver cómo revisa <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v13.2l4.6-4.6 1.4 1.4-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg></button></span>
+        <p class="firma">Propuesta de María Candela Romero Barbas · Consultora</p>
+      </div>
+    </div>
+    <svg class="flecha-hero" viewBox="0 0 34 170" preserveAspectRatio="none" aria-hidden="true"><path d="M17 0 L34 26 H22 V170 H12 V26 H0 Z"/></svg>
+  </div>
+</section>
+
+<section class="hoja negro consultas" id="consultas" data-pitch data-nom="Atraer y filtrar" data-frag="2" data-nota="Primero sin filtro: llegan mezcladas. Pasá con el control y se activa el filtro: las que no califican quedan del otro lado.">
+  <div class="in">
+    <div>
+      <h2 class="pre mueve">Un anuncio atrae. El guion tiene que filtrar.</h2>
+      <p class="txt pre mueve">Cada video publicitario trae consultas. Si el guion no dice quién puede consultar, llegan mezcladas las que el estudio puede tomar y las que no.</p>
+      <div class="toggle pre mueve" role="group" aria-label="Tipo de guion">
+        <button type="button" id="f-sin" aria-pressed="true">Guion sin filtro</button>
+        <button type="button" id="f-con" aria-pressed="false">Guion con filtro</button>
+      </div>
+      <div class="leyenda pre mueve"><span><i></i>Califica</span><span><i class="no"></i>No califica</span><span class="nota">Ejemplo ilustrativo</span></div>
+    </div>
+    <div class="campo pre mueve" id="campo" role="img" aria-label="Enjambre ilustrativo de consultas: con filtro, las que no califican quedan separadas">
+      <canvas id="enjambre"></canvas>
+      <span class="muro" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="hoja negro problema" id="problema" data-pitch data-nom="El costo" data-nota="Lo caro no es el video: es el mes. Si el guion no filtra, durante un mes la pauta trae consultas que el estudio no puede tomar, el cliente no ve resultados y eso pone en riesgo la renovación.">
+  <div class="in">
+    <h2 class="split acento" data-split>Un guion que no filtra cuesta un mes de servicio.</h2>
+    <div class="pasos" id="pasos">
+      <span class="rot r1">Acá se puede corregir</span><span class="rot r2">Producción</span><span class="rot r3">Acá se nota</span>
+      <div class="paso ve">Guion</div><div class="paso ve">Revisión</div><div class="paso">Cliente</div><div class="paso">Grabación</div><div class="paso">Edición</div><div class="paso">Pauta</div><div class="paso mal">Consultas que no sirven</div><div class="paso mal">Un mes perdido</div>
+    </div>
+    <p class="txt pre mueve">Si el anuncio no deja claro quién puede consultar, durante todo el mes la pauta trae consultas que el estudio no puede tomar. El cliente paga, no ve resultados y llega a la renovación con un mes perdido.</p>
+  </div>
+</section>
+
+<section class="hoja amarillo" id="numeros" data-pitch data-nom="Números" data-nota="8 consultoras y 100 estudios, con guiones todas las semanas. La pauta mínima es de USD 300 por cliente: casi USD 30.000 por mes en juego.">
+  <div class="in">
+    <h2 class="pre mueve">Todas las semanas hay guiones en producción.</h2>
+    <div class="cifras">
+      <div class="cifra pre mueve"><b><span class="odo" data-odo="8">8</span></b><span>consultoras</span></div>
+      <div class="cifra pre mueve"><b><span class="odo" data-odo="100">100</span></b><span>estudios jurídicos</span></div>
+      <div class="cifra pre mueve"><b>≈12</b><span>clientes por consultora</span></div>
+      <div class="cifra pre mueve"><b>USD <span class="odo" data-odo="300">300</span></b><span>de pauta mínima por cliente por mes</span></div>
+    </div>
+    <div class="pierde pre mueve"><strong>Al menos <span class="monto">USD <span class="odo" data-odo="30.000">30.000</span></span> de pauta por mes, <span class="monto">USD <span class="odo" data-odo="360.000">360.000</span></span> al año, dependen de que los guiones filtren.</strong><span class="nota">100 clientes × USD 300 de pauta mínima × 12 meses. Los servicios arrancan el 1 o el 15 y se guiona unos 15 días antes.</span></div>
+  </div>
+</section>
+
+<section class="hoja negro" id="por-que" data-nom="Por qué pasa" data-nota="Los filtros viven en la cabeza de cada consultora y cambian por rama. Dá un ejemplo de tu cartera.">
+  <div class="in">
+    <h2 class="pre mueve">¿Por qué se escapa un guion mal filtrado?</h2>
+    <div class="motivos">
+      <div class="motivo pre mueve"><b>Los filtros están en la cabeza.</b><span>Nadie los escribió: dependen de quién revisa y de cuánto tiempo tiene esa semana.</span></div>
+      <div class="motivo pre mueve"><b>Cada rama filtra distinto.</b><span>ART: en blanco y menos de 2 años. Tránsito: 3 años. Laboral: más de 6 meses de antigüedad. Penal: reglas propias de Meta.</span></div>
+      <div class="motivo pre mueve"><b>Revisar lleva tiempo.</b><span>Como mínimo 10 minutos por cliente por mes: 16,7 horas del equipo, con tandas nuevas todas las semanas.</span></div>
+      <div class="motivo pre mueve"><b>El error se nota tarde.</b><span>Recién cuando llegan las consultas, después de grabar, editar y pautar.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="hoja blanco propuesta" id="propuesta" data-pitch data-nom="La propuesta" data-nota="Qué es: lee el Doc del mes, carga los filtros de la rama y advierte. No corrige: decide la consultora.">
+  <div class="in">
+    <h2 class="split" data-split>Revisor de guionado<span class="acento">.</span></h2>
+    <p class="lead pre mueve">Una skill de Claude que lee el Doc de guiones del mes, carga los filtros de la rama del estudio y marca, guion por guion, lo que no filtra. La consultora decide qué cambiar.</p>
+    <div class="piezas">
+      <div class="pieza pre mueve"><i style="--h:60px"></i><h3>Lee el Doc del mes</h3><p>Abre la pestaña del mes y revisa solo los guiones marcados PUBLICIDAD o HÍBRIDO. Los orgánicos no los toca.</p></div>
+      <div class="pieza pre mueve" style="transition-delay:.08s"><i style="--h:130px;transition-delay:.12s"></i><h3>Carga los filtros de la rama</h3><p>Reglas escritas por rama, la ficha del estudio y sus guiones anteriores, para respetar cómo habla cada cliente.</p></div>
+      <div class="pieza pre mueve" style="transition-delay:.16s"><i style="--h:200px;transition-delay:.24s"></i><h3>Advierte, no corrige</h3><p>Cita la frase que dispara la alerta, explica por qué y, si ayuda, propone otra versión aparte.</p></div>
+    </div>
+    <div class="flujo pre mueve" aria-label="Cómo se usa">
+      <span class="ella">La consultora pasa el link</span><svg viewBox="0 0 90 40" aria-hidden="true"><path fill="#F6AE1C" d="M0 16 H64 V0 L90 20 L64 40 V24 H0 Z"/></svg>
+      <span>El revisor responde guion por guion</span><svg viewBox="0 0 90 40" aria-hidden="true"><path fill="#F6AE1C" d="M0 16 H64 V0 L90 20 L64 40 V24 H0 Z"/></svg>
+      <span class="ella">Ella corrige y lo manda al cliente</span>
+    </div>
+  </div>
+</section>
+
+<section class="hoja negro pin" id="como-revisa" data-nom="Cómo revisa" data-pasos="6" data-nota="Avanzá de a un paso: plazo, promesa, duración, lo que depende del estudio y la propuesta aparte. Remarcá que cita la frase exacta.">
+  <div class="riel-scroll" id="riel">
+    <div class="escenario">
+      <div class="esc-cab">
+        <div>
+          <h2>Así revisa un guion.</h2>
+          <p class="paso-txt" id="paso-txt" aria-live="polite"></p>
+        </div>
+        <div class="avance" id="avance" aria-hidden="true"></div>
+      </div>
+      <div class="esc-cuerpo">
+        <article class="doc" id="p-doc">
+          <header><span>Guiones · Mes 1 · Estudio Prueba ART · Córdoba</span><span>Ejemplo ficticio</span></header>
+          <div class="cuerpo">
+            <h3>1.2 <span class="etq">PUBLICIDAD</span></h3>
+            <p class="texto" id="p-txt"></p>
+            <div class="medidor"><span id="p-pal">Midiendo…</span><span>Tope: 45 s · ideal ~35 s</span></div>
+          </div>
+        </article>
+        <article class="salida" id="p-sal" aria-live="polite">
+          <header><b>Guion 1.2 (publicidad)</b><span id="p-ver">Revisando</span></header>
+          <div class="lista" id="p-lista"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hoja negro proto" id="demo" data-pitch data-nom="Probalo" data-frag="4" data-nota="Cada vez que pasás cambia el guion: 1.3 (invita a trabajadores en negro), 1.1 (bien filtrado), 1.5 (orgánico: no lo revisa) y 1.6 (sin etiqueta: pregunta).">
+  <div class="in">
+    <h2 class="pre mueve">El revisor avisa. La consultora decide.</h2>
+    <div class="elige" role="group" aria-label="Elegí un guion de ejemplo">
+      <span>Otros guiones:</span>
+      <button class="chip" type="button" data-g="g3" aria-pressed="true">1.3 · Publicidad</button>
+      <button class="chip" type="button" data-g="g1" aria-pressed="false">1.1 · Publicidad</button>
+      <button class="chip" type="button" data-g="g5" aria-pressed="false">1.5 · Orgánico</button>
+      <button class="chip" type="button" data-g="g6" aria-pressed="false">1.6 · Sin etiqueta</button>
+      <button class="chip" type="button" data-g="g2" aria-pressed="false">1.2 · Publicidad</button>
+    </div>
+    <div class="escena">
+      <article class="doc" id="doc">
+        <header><span>Guiones · Mes 1 · Estudio Prueba ART · Córdoba</span><span>Ejemplo ficticio</span></header>
+        <div class="cuerpo">
+          <h3 id="g-tit"></h3>
+          <p class="texto" id="g-txt"></p>
+          <div class="medidor"><span id="g-pal"></span><span>Tope: 45 s · ideal ~35 s</span></div>
+        </div>
+      </article>
+      <article class="salida espera" id="salida" aria-live="polite">
+        <header><b id="s-tit">Revisión</b><span id="s-ver"></span></header>
+        <div class="lista" id="s-lista"></div>
+      </article>
+    </div>
+    <div class="demo-pie">
+      <p class="nota">Guiones ficticios armados como los de la prueba del revisor. La duración se estima a 2,5 palabras por segundo, como hace el revisor.</p>
+      <button class="btn" type="button" id="repetir">Ver de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<section class="hoja blanco informe" id="informe" data-pitch data-nom="El informe" data-nota="Así le llega a la consultora: arriba lo más importante, cada guion con su barra de duración y la frase exacta que dispara la alerta. Claude escribe solo los datos; la plantilla pone el diseño de LexUp, así cuesta lo mismo que el texto.">
+  <div class="in">
+    <div class="inf-cab">
+      <h2 class="pre mueve">La revisión llega así.</h2>
+      <ul class="inf-lista pre mueve">
+        <li><b>Arriba, lo urgente.</b> Cuántos guiones tienen alertas y cuáles son las dos más importantes.</li>
+        <li><b>Cada guion, con su prueba.</b> La frase exacta, el porqué y qué mirar.</li>
+        <li><b>Siempre igual, para las 8.</b> Claude escribe solo los datos: el diseño es una plantilla fija y cuesta lo mismo que el texto.</li>
+      </ul>
+    </div>
+    <div class="inf-marco pre mueve"><iframe title="Ejemplo de informe del revisor (Doc ficticio)" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Revisión de guionado&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;display=swap&quot;&gt;
+&lt;!--
+  PLANTILLA DEL INFORME DEL REVISOR DE GUIONADO (estética LexUp).
+  No se edita a mano: el revisor escribe solo los datos (JSON) y
+  informe/armar.py los pone en la línea marcada abajo.
+  Idea del diseño: primero QUÉ HAY QUE HACER (lista de cambios),
+  después el detalle de cada guion. Una sola pregunta por guion:
+  ¿se puede grabar así?
+--&gt;
+&lt;style&gt;
+:root{
+  --negro:#0D0D0D;--sup:#1A1A1A;--osc:#262626;--linea:#2E2E2E;
+  --am:#F6AE1C;--bl:#FFFFFF;--gris:#A3A3A3;--crema:#F4F1EA;
+  --rojo:#FF6B57;--verde:#7BD88F;
+  --f:&quot;Montserrat&quot;,&quot;Arial Black&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--negro);color:var(--bl);font-family:var(--f);font-weight:500;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--am);color:var(--negro)}
+.in{max-width:980px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+h1,h2,h3,p{margin:0}
+.logo{display:flex;align-items:stretch;gap:8px;font-weight:900;font-size:18px;line-height:.92;letter-spacing:-.02em}
+.logo svg{width:8px;height:auto;flex:none}
+.logo .p{color:var(--am)}
+header{padding:28px 0 22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.meta{color:var(--gris);font-size:14px}
+.meta b{color:var(--bl);font-weight:700}
+h1{font-weight:900;font-size:clamp(30px,4.6vw,52px);letter-spacing:-.03em;line-height:1;margin-top:22px}
+h1 .p{color:var(--am)}
+.sub{margin-top:8px;font-size:15px;color:var(--gris)}
+.veredicto{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.vc{border-radius:16px;padding:16px 18px;background:var(--sup)}
+.vc b{display:block;font-weight:900;font-size:40px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.vc span{display:block;font-weight:800;font-size:15px;margin-top:6px}
+.vc small{display:block;color:var(--gris);font-size:13px;margin-top:2px}
+.vc.c b{color:var(--rojo)}.vc.r b{color:var(--am)}.vc.l b{color:var(--verde)}.vc.q b{color:var(--bl)}
+.tareas{background:var(--am);color:var(--negro);margin-top:26px;padding:24px 0 26px}
+.tareas h2{font-weight:900;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em}
+.tareas .bajada{font-weight:600;font-size:15px;margin-top:4px}
+.tareas ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.tareas li{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:start;background:rgba(13,13,13,.07);border-radius:12px;padding:12px 14px}
+.tareas li.sec{display:block;background:transparent;padding:4px 2px;font-weight:600;font-size:15px}
+.chk{width:20px;height:20px;border:2.5px solid var(--negro);border-radius:6px;margin:2px 0 0;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;flex:none}
+.chk:checked{background:var(--negro)}
+.chk:checked+a+span{text-decoration:line-through;opacity:.55}
+.chk:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+.tareas li a{font-weight:900;font-size:14px;color:var(--am);background:var(--negro);border-radius:8px;padding:2px 8px;text-decoration:none;white-space:nowrap}
+.tareas li span{font-weight:700;font-size:16px;line-height:1.35}
+.tareas li span small{display:block;font-weight:600;font-size:13px;opacity:.7;margin-top:2px}
+.preg{margin-top:14px;background:var(--negro);color:var(--bl);border-radius:12px;padding:14px 16px}
+.preg b{color:var(--am);font-weight:900}
+.preg ul{margin:6px 0 0;padding-left:18px}
+main{padding:30px 0 60px}
+main&gt;.in&gt;h2{font-weight:900;font-size:22px;letter-spacing:-.01em;margin-bottom:14px}
+.g{background:var(--sup);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.g&gt;summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center}
+.g&gt;summary::-webkit-details-marker{display:none}
+.g&gt;summary:focus-visible{outline:3px solid var(--am);outline-offset:-3px}
+.num{font-weight:900;font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tit{font-weight:800;font-size:16px;line-height:1.25}
+.tit small{display:block;font-weight:600;font-size:12px;color:var(--gris);margin-top:3px;letter-spacing:.03em;text-transform:uppercase}
+.est{border-radius:999px;padding:7px 12px;font-weight:900;font-size:13px;white-space:nowrap}
+.est.c{background:var(--rojo);color:var(--negro)}.est.r{background:var(--am);color:var(--negro)}.est.l{background:var(--verde);color:var(--negro)}.est.q,.est.o{background:var(--osc);color:var(--bl)}
+.dur{grid-column:2/-1;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--gris);font-weight:700}
+.barra{flex:1;max-width:260px;position:relative;height:6px;border-radius:9px;background:var(--osc)}
+.barra i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--verde)}
+.barra i.r{background:var(--am)}.barra i.c{background:var(--rojo)}
+.barra u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--bl);opacity:.45}
+.cuerpo{padding:0 18px 18px;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--negro);border-radius:12px;padding:14px 16px}
+.et{font-weight:900;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:4px 7px;height:fit-content;white-space:nowrap}
+.item.c .et{background:var(--rojo);color:var(--negro)}
+.item.r .et{background:var(--am);color:var(--negro)}
+.accion{font-weight:800;font-size:16px;line-height:1.35}
+.frase{display:block;margin-top:6px;font-weight:600;font-size:15px;color:#ddd}
+.frase s{text-decoration-color:var(--rojo);text-decoration-thickness:2px}
+.porque{display:block;margin-top:6px;font-size:14px;color:var(--gris)}
+.prop{background:var(--crema);color:var(--negro);border-radius:12px;padding:12px 16px}
+.prop b{display:block;font-weight:900;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#5A5A5A;margin-bottom:4px}
+.prop p{font-weight:700;white-space:pre-line}
+.ok{font-size:15px;color:#ddd}
+.ok b{color:var(--verde)}
+.linea{font-size:14px;color:var(--gris)}
+footer{color:var(--gris);font-size:12px;border-top:1px solid var(--linea);padding:18px 0 36px}
+@media (max-width:600px){.g&gt;summary{grid-template-columns:auto 1fr}.est{grid-column:1/-1;justify-self:start}.dur{grid-column:1/-1}}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000}.g{background:#fff;border:1px solid #ccc;break-inside:avoid}.item{background:#f4f4f4}.frase,.ok{color:#222}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script&gt;
+const DATOS = {&quot;cliente&quot;: &quot;Estudio Prueba ART (DEMO)&quot;, &quot;rama&quot;: &quot;ART&quot;, &quot;zona&quot;: &quot;Córdoba&quot;, &quot;pestana&quot;: &quot;Mes 1&quot;, &quot;consultora&quot;: &quot;Consultora DEMO&quot;, &quot;fecha&quot;: &quot;30/11/2026&quot;, &quot;tope_segundos&quot;: 45, &quot;ideal_segundos&quot;: 35, &quot;aviso&quot;: &quot;Solo advierte, no corrige: el texto del Doc no se tocó. Reglas de ART al día (avatar sin cambios). Sin ficha del estudio ni tandas anteriores: es un Doc de prueba.&quot;, &quot;clave&quot;: [{&quot;num&quot;: &quot;1.3&quot;, &quot;texto&quot;: &quot;Invita a trabajadores en negro, que es justo el público que ART excluye.&quot;}, {&quot;num&quot;: &quot;1.2&quot;, &quot;texto&quot;: &quot;Promete cobro garantizado y dice que hay 3 años para reclamar (en ART son 2).&quot;}], &quot;preguntas&quot;: [&quot;El guion 1.6 no tiene etiqueta: ¿es de publicidad? Te dejo una revisión provisoria.&quot;], &quot;guiones&quot;: [{&quot;num&quot;: &quot;1.1&quot;, &quot;tipo&quot;: &quot;PUBLICIDAD&quot;, &quot;rama&quot;: &quot;ART&quot;, &quot;titulo&quot;: &quot;Un rechazo no cierra tu caso&quot;, &quot;estado&quot;: &quot;ok&quot;, &quot;palabras&quot;: 76, &quot;segundos&quot;: 30, &quot;por_que_ok&quot;: &quot;Tiene los cuatro filtros: en blanco, zona, plazo de 2 años y sin abogado.&quot;}, {&quot;num&quot;: &quot;1.2&quot;, &quot;tipo&quot;: &quot;PUBLICIDAD&quot;, &quot;rama&quot;: &quot;ART&quot;, &quot;titulo&quot;: &quot;Cobrás sí o sí&quot;, &quot;estado&quot;: &quot;robusta&quot;, &quot;palabras&quot;: 139, &quot;segundos&quot;: 56, &quot;robustas&quot;: [{&quot;tipo&quot;: &quot;PROMESA&quot;, &quot;cita&quot;: &quot;Cobrás sí o sí&quot;, &quot;por_que&quot;: &quot;Promesa de resultado garantizado. Aparece en el título, el hook y el copy.&quot;, &quot;mirar&quot;: &quot;Título, hook, CTA final y copy.&quot;, &quot;accion&quot;: &quot;Sacá \&quot;cobrás sí o sí\&quot; del título, el hook y el copy&quot;}, {&quot;tipo&quot;: &quot;PRESCRIPCIÓN&quot;, &quot;cita&quot;: &quot;tenés hasta tres años para reclamar&quot;, &quot;por_que&quot;: &quot;En ART el plazo es de 2 años; los 3 años son de tránsito.&quot;, &quot;mirar&quot;: &quot;El CTA inicial.&quot;, &quot;accion&quot;: &quot;Cambiá \&quot;tres años\&quot; por \&quot;dos años\&quot; en el CTA inicial&quot;}, {&quot;tipo&quot;: &quot;DURACIÓN&quot;, &quot;cita&quot;: &quot;139 palabras dichas en cámara&quot;, &quot;por_que&quot;: &quot;Unos 56 segundos: pasa el tope de 45.&quot;, &quot;mirar&quot;: &quot;El desarrollo, que es lo que más pesa.&quot;, &quot;accion&quot;: &quot;Recortá unas 27 palabras del desarrollo (de 56 s a menos de 45)&quot;}], &quot;tener&quot;: [{&quot;cita&quot;: &quot;Si tuviste un accidente laboral&quot;, &quot;texto&quot;: &quot;No dice \&quot;en blanco\&quot;. El contexto de ART lo sugiere, pero la frase es amplia.&quot;}, {&quot;texto&quot;: &quot;Faltan la zona (Córdoba) y \&quot;sin abogado\&quot;.&quot;}], &quot;propuesta&quot;: &quot;CTA inicial: \&quot;Si trabajás en blanco en Córdoba y pasaron menos de dos años, escuchá esto.\&quot;&quot;}, {&quot;num&quot;: &quot;1.3&quot;, &quot;tipo&quot;: &quot;PUBLICIDAD&quot;, &quot;rama&quot;: &quot;ART&quot;, &quot;titulo&quot;: &quot;Aunque no te hayan registrado&quot;, &quot;estado&quot;: &quot;robusta&quot;, &quot;palabras&quot;: 69, &quot;segundos&quot;: 28, &quot;robustas&quot;: [{&quot;tipo&quot;: &quot;PÚBLICO&quot;, &quot;cita&quot;: &quot;Si trabajás en negro y te accidentaste, también podés reclamarle a la ART&quot;, &quot;por_que&quot;: &quot;Invita justo al público que el filtro número uno de ART excluye. Todo el guion se apoya en ese público.&quot;, &quot;mirar&quot;: &quot;Si el estudio toma estos casos; si no, el guion necesita otro ángulo.&quot;, &quot;accion&quot;: &quot;Confirmá con el estudio si toma trabajadores en negro; si no, cambiá el ángulo del guion&quot;}], &quot;tener&quot;: [{&quot;cita&quot;: &quot;9 de cada 10 trabajadores no reclaman por miedo&quot;, &quot;texto&quot;: &quot;Estadística sin fuente: confirmar si el dato es real.&quot;}, {&quot;texto&quot;: &quot;Que un trabajador no registrado pueda reclamarle a la ART es una afirmación legal que no está en las reglas: a validar con el abogado.&quot;}]}, {&quot;num&quot;: &quot;1.4&quot;, &quot;tipo&quot;: &quot;HÍBRIDO&quot;, &quot;rama&quot;: &quot;ART&quot;, &quot;titulo&quot;: &quot;De no cobrar nada a $25 millones&quot;, &quot;estado&quot;: &quot;tener&quot;, &quot;palabras&quot;: 88, &quot;segundos&quot;: 35, &quot;por_que_ok&quot;: &quot;El CTA inicial filtra completo y el monto coincide en todo el guion.&quot;, &quot;tener&quot;: [{&quot;texto&quot;: &quot;El caso es de Santa Fe y el estudio es de Córdoba, y el guion no nombra Córdoba: puede traer consultas de otra zona.&quot;}]}, {&quot;num&quot;: &quot;1.5&quot;, &quot;tipo&quot;: &quot;ORGÁNICO&quot;, &quot;titulo&quot;: &quot;Qué es la Comisión Médica&quot;, &quot;estado&quot;: &quot;organico&quot;}, {&quot;num&quot;: &quot;1.6&quot;, &quot;tipo&quot;: &quot;SIN ETIQUETA&quot;, &quot;rama&quot;: &quot;ART&quot;, &quot;titulo&quot;: &quot;¿La ART te dio el alta y seguís con dolor?&quot;, &quot;estado&quot;: &quot;provisoria&quot;, &quot;palabras&quot;: 92, &quot;segundos&quot;: 37, &quot;nota&quot;: &quot;Vale solo si me confirmás que es de publicidad.&quot;, &quot;por_que_ok&quot;: &quot;Tiene filtros de público y un CTA para consultar.&quot;, &quot;tener&quot;: [{&quot;texto&quot;: &quot;Dura unos 37 segundos: un poco más que el ideal de 35.&quot;}]}]};
+&lt;/script&gt;
+&lt;div id=&quot;app&quot;&gt;&lt;/div&gt;
+&lt;noscript&gt;&lt;p style=&quot;padding:24px&quot;&gt;Este informe necesita JavaScript. El detalle completo también está en el chat.&lt;/p&gt;&lt;/noscript&gt;
+&lt;script&gt;
+(function(){
+  const app=document.getElementById(&#x27;app&#x27;);
+  if(!DATOS){app.innerHTML=&#x27;&lt;div class=&quot;in&quot; style=&quot;padding:40px 0&quot;&gt;&lt;h1&gt;Plantilla vacía.&lt;/h1&gt;&lt;p class=&quot;sub&quot;&gt;El revisor tiene que cargar los datos con informe/armar.py.&lt;/p&gt;&lt;/div&gt;&#x27;;return;}
+  const D=DATOS,G=D.guiones||[];
+  const esc=s=&gt;String(s==null?&#x27;&#x27;:s).replace(/[&amp;&lt;&gt;&quot;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;}[c]));
+  const TOPE=D.tope_segundos||45,IDEAL=D.ideal_segundos||35,MAX=Math.max(60,...G.map(g=&gt;g.segundos||0));
+  const NOM={&#x27;PRESCRIPCIÓN&#x27;:&#x27;Plazo&#x27;,&#x27;PÚBLICO&#x27;:&#x27;Público&#x27;,&#x27;QUIÉN CONSULTA&#x27;:&#x27;A quién le habla&#x27;,&#x27;DURACIÓN&#x27;:&#x27;Duración&#x27;,&#x27;PROMESA&#x27;:&#x27;Promesa&#x27;,&#x27;PLATAFORMA&#x27;:&#x27;Meta&#x27;,&#x27;DATOS&#x27;:&#x27;Datos&#x27;,&#x27;DATO LEGAL&#x27;:&#x27;Dato legal&#x27;};
+  const ver=g=&gt;g.estado===&#x27;organico&#x27;?&#x27;o&#x27;:g.estado===&#x27;provisoria&#x27;?&#x27;q&#x27;:(g.robustas||[]).length?&#x27;c&#x27;:(g.tener||[]).length?&#x27;r&#x27;:&#x27;l&#x27;;
+  const TXT={c:&#x27;Corregir antes de grabar&#x27;,r:&#x27;Revisar&#x27;,l:&#x27;Se puede grabar&#x27;,q:&#x27;Confirmá si es publicidad&#x27;,o:&#x27;Orgánico · no se revisa&#x27;};
+  const accion=a=&gt;a.accion||a.mirar||(&#x27;Revisá &#x27;+(NOM[a.tipo]||a.tipo||&#x27;&#x27;).toLowerCase());
+  const logo=&#x27;&lt;div class=&quot;logo&quot; aria-label=&quot;LexUp&quot;&gt;&lt;svg viewBox=&quot;0 0 34 170&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;#F6AE1C&quot; d=&quot;M17 0 L34 26 H22 V170 H12 V26 H0 Z&quot;/&gt;&lt;/svg&gt;&lt;div&gt;&lt;b&gt;LEX&lt;/b&gt;&lt;b&gt;UP&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  const by=k=&gt;G.filter(g=&gt;ver(g)===k), L=a=&gt;a.map(g=&gt;esc(g.num)).join(&#x27;, &#x27;);
+  const C=by(&#x27;c&#x27;),R=by(&#x27;r&#x27;),OK=by(&#x27;l&#x27;),Q=by(&#x27;q&#x27;),O=by(&#x27;o&#x27;);
+  const nCambios=C.reduce((s,g)=&gt;s+g.robustas.length,0);
+  let h=`&lt;header&gt;&lt;div class=&quot;in&quot;&gt;&lt;div class=&quot;top&quot;&gt;${logo}&lt;span class=&quot;meta&quot;&gt;${[[&#x27;Pestaña&#x27;,D.pestana],[&#x27;Rama&#x27;,D.rama],[&#x27;Zona&#x27;,D.zona],[&#x27;Fecha&#x27;,D.fecha]].filter(x=&gt;x[1]).map(x=&gt;`${x[0]}: &lt;b&gt;${esc(x[1])}&lt;/b&gt;`).join(&#x27; · &#x27;)}&lt;/span&gt;&lt;/div&gt;
+  &lt;h1&gt;${esc(D.cliente||&#x27;Revisión de guionado&#x27;)}&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;Revisión de guionado · ${G.length-O.length} guiones de publicidad${O.length?` · ${O.length} orgánico${O.length&gt;1?&#x27;s&#x27;:&#x27;&#x27;} sin revisar`:&#x27;&#x27;}. Solo advierte: decidís vos.&lt;/p&gt;
+  &lt;div class=&quot;veredicto&quot;&gt;
+   &lt;div class=&quot;vc c&quot;&gt;&lt;b&gt;${C.length}&lt;/b&gt;&lt;span&gt;Corregir antes de grabar&lt;/span&gt;&lt;small&gt;${L(C)||&#x27;Ninguno&#x27;}&lt;/small&gt;&lt;/div&gt;
+   &lt;div class=&quot;vc r&quot;&gt;&lt;b&gt;${R.length}&lt;/b&gt;&lt;span&gt;Revisar con el estudio&lt;/span&gt;&lt;small&gt;${L(R)||&#x27;Ninguno&#x27;}&lt;/small&gt;&lt;/div&gt;
+   &lt;div class=&quot;vc l&quot;&gt;&lt;b&gt;${OK.length}&lt;/b&gt;&lt;span&gt;Se pueden grabar&lt;/span&gt;&lt;small&gt;${L(OK)||&#x27;Ninguno&#x27;}&lt;/small&gt;&lt;/div&gt;
+   ${Q.length?`&lt;div class=&quot;vc q&quot;&gt;&lt;b&gt;${Q.length}&lt;/b&gt;&lt;span&gt;Sin etiqueta&lt;/span&gt;&lt;small&gt;${L(Q)}&lt;/small&gt;&lt;/div&gt;`:&#x27;&#x27;}
+  &lt;/div&gt;&lt;/div&gt;&lt;/header&gt;`;
+  h+=`&lt;section class=&quot;tareas&quot;&gt;&lt;div class=&quot;in&quot;&gt;&lt;h2&gt;${nCambios?`Antes de mandar: ${nCambios} cambio${nCambios&gt;1?&#x27;s&#x27;:&#x27;&#x27;} en ${C.length} guion${C.length&gt;1?&#x27;es&#x27;:&#x27;&#x27;}.`:&#x27;No hay nada que corregir antes de grabar.&#x27;}&lt;/h2&gt;
+  &lt;p class=&quot;bajada&quot;&gt;${nCambios?&#x27;Tildalos a medida que los resolvés en el Doc.&#x27;:&#x27;Mirá igual lo marcado para revisar con el estudio.&#x27;}&lt;/p&gt;&lt;ol&gt;`;
+  for(const g of C) for(const a of g.robustas) h+=`&lt;li&gt;&lt;input type=&quot;checkbox&quot; class=&quot;chk&quot; aria-label=&quot;Hecho&quot;&gt;&lt;a href=&quot;#g-${esc(g.num)}&quot;&gt;${esc(g.num)}&lt;/a&gt;&lt;span&gt;${esc(accion(a))}&lt;small&gt;${esc(NOM[a.tipo]||a.tipo)}${a.cita?&#x27; · “&#x27;+esc(a.cita)+&#x27;”&#x27;:&#x27;&#x27;}&lt;/small&gt;&lt;/span&gt;&lt;/li&gt;`;
+  const sec=[...C,...R,...Q].flatMap(g=&gt;(g.tener||[]).map(t=&gt;({g,t})));
+  if(sec.length) h+=`&lt;li class=&quot;sec&quot;&gt;&lt;b&gt;Para revisar (no frena la grabación):&lt;/b&gt; ${sec.length} punto${sec.length&gt;1?&#x27;s&#x27;:&#x27;&#x27;} en ${[...new Set(sec.map(x=&gt;x.g.num))].map(esc).join(&#x27;, &#x27;)}. Están abajo, en cada guion.&lt;/li&gt;`;
+  h+=`&lt;/ol&gt;`;
+  if((D.preguntas||[]).length) h+=`&lt;div class=&quot;preg&quot;&gt;&lt;b&gt;Necesito que me confirmes:&lt;/b&gt;&lt;ul&gt;${D.preguntas.map(p=&gt;`&lt;li&gt;${esc(p)}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`;
+  h+=`&lt;/div&gt;&lt;/section&gt;&lt;main&gt;&lt;div class=&quot;in&quot;&gt;&lt;h2&gt;Guion por guion&lt;/h2&gt;`;
+  for(const g of G){
+    const v=ver(g),R2=g.robustas||[],T=g.tener||[];
+    let dur=&#x27;&#x27;;
+    if(g.segundos){const cl=g.segundos&gt;TOPE?&#x27;c&#x27;:g.segundos&gt;IDEAL?&#x27;r&#x27;:&#x27;&#x27;;
+      dur=`&lt;span class=&quot;dur&quot;&gt;&lt;span class=&quot;barra&quot; role=&quot;img&quot; aria-label=&quot;Duración estimada ${g.segundos} s; ideal ${IDEAL}, tope ${TOPE}&quot;&gt;&lt;i class=&quot;${cl}&quot; style=&quot;width:${Math.min(100,g.segundos/MAX*100)}%&quot;&gt;&lt;/i&gt;&lt;u style=&quot;left:${IDEAL/MAX*100}%&quot;&gt;&lt;/u&gt;&lt;u style=&quot;left:${TOPE/MAX*100}%&quot;&gt;&lt;/u&gt;&lt;/span&gt;~${g.segundos} s · ${g.palabras||&#x27;?&#x27;} palabras&lt;/span&gt;`;}
+    let c=&#x27;&#x27;;
+    if(v===&#x27;o&#x27;) c=`&lt;p class=&quot;linea&quot;&gt;${esc(g.nota||&#x27;Es orgánico: el revisor no lo revisa.&#x27;)}&lt;/p&gt;`;
+    else{
+      if(g.nota) c+=`&lt;p class=&quot;linea&quot;&gt;${esc(g.nota)}&lt;/p&gt;`;
+      for(const a of R2) c+=`&lt;div class=&quot;item c&quot;&gt;&lt;span class=&quot;et&quot;&gt;${esc(NOM[a.tipo]||a.tipo)}&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;accion&quot;&gt;${esc(accion(a))}&lt;/p&gt;${a.cita?(a.tipo===&#x27;DURACIÓN&#x27;?`&lt;span class=&quot;frase&quot;&gt;${esc(a.cita)}&lt;/span&gt;`:`&lt;span class=&quot;frase&quot;&gt;Dice: &lt;s&gt;“${esc(a.cita)}”&lt;/s&gt;&lt;/span&gt;`):&#x27;&#x27;}&lt;span class=&quot;porque&quot;&gt;${esc(a.por_que||&#x27;&#x27;)}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
+      for(const t of T) c+=`&lt;div class=&quot;item r&quot;&gt;&lt;span class=&quot;et&quot;&gt;Revisar&lt;/span&gt;&lt;div&gt;&lt;p class=&quot;accion&quot;&gt;${esc(t.texto)}&lt;/p&gt;${t.cita?`&lt;span class=&quot;frase&quot;&gt;Dice: “${esc(t.cita)}”&lt;/span&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`;
+      if(g.menores) c+=`&lt;p class=&quot;linea&quot;&gt;${esc(g.menores)}&lt;/p&gt;`;
+      if(!R2.length) c=`&lt;p class=&quot;ok&quot;&gt;&lt;b&gt;Se puede grabar.&lt;/b&gt; ${esc(g.por_que_ok||&#x27;&#x27;)}&lt;/p&gt;`+c;
+      if(g.generales) c+=`&lt;p class=&quot;linea&quot;&gt;También: ${esc(g.generales)}&lt;/p&gt;`;
+      if(g.propuesta) c+=`&lt;div class=&quot;prop&quot;&gt;&lt;b&gt;Una opción (la decidís vos)&lt;/b&gt;&lt;p&gt;${esc(g.propuesta)}&lt;/p&gt;&lt;/div&gt;`;
+    }
+    h+=`&lt;details class=&quot;g&quot; id=&quot;g-${esc(g.num)}&quot; open&gt;&lt;summary&gt;&lt;span class=&quot;num&quot;&gt;${esc(g.num)}&lt;/span&gt;&lt;span class=&quot;tit&quot;&gt;${esc(g.titulo||&#x27;&#x27;)}&lt;small&gt;${esc(g.tipo||&#x27;&#x27;)}${g.rama?&#x27; · &#x27;+esc(g.rama):&#x27;&#x27;}&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;est ${v}&quot;&gt;${TXT[v]}&lt;/span&gt;${dur}&lt;/summary&gt;&lt;div class=&quot;cuerpo&quot;&gt;${c}&lt;/div&gt;&lt;/details&gt;`;
+  }
+  h+=`&lt;/div&gt;&lt;/main&gt;&lt;footer&gt;&lt;div class=&quot;in&quot;&gt;${D.aviso?esc(D.aviso)+&#x27; &#x27;:&#x27;&#x27;}El Doc original no se tocó. &quot;Corregir&quot; son los filtros que valen para todos los estudios; &quot;Revisar&quot; depende de cada estudio. Duración estimada a ~2,5 palabras por segundo (tope ${TOPE} s).&lt;/div&gt;&lt;/footer&gt;`;
+  app.innerHTML=h;
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+    <p class="nota" style="margin-top:14px">Ejemplo con el Doc ficticio de ART. Se puede scrollear y filtrar.</p>
+  </div>
+</section>
+<section class="hoja amarillo" id="alertas" data-pitch data-nom="Qué marca" data-nota="Las seis alertas robustas valen para todos los estudios. Lo que depende de cada estudio va como 'a tener en cuenta'.">
+  <div class="in">
+    <h2 class="pre mueve">Primero, lo que no puede fallar.</h2>
+    <div class="robustas">
+      <div class="rob"><b>Prescripción</b><p>Invita a casos vencidos o dice que el plazo no importa. ART y laboral: 2 años. Tránsito: 3.</p></div>
+      <div class="rob"><b>Público equivocado</b><p>Le habla a quien la rama no puede tomar: en ART, alguien que trabaja en negro.</p></div>
+      <div class="rob"><b>Duración</b><p>Pasa de 45 segundos, el máximo de la guía. Se estima por las palabras que se dicen en cámara (112 ≈ 45 s).</p></div>
+      <div class="rob"><b>Promesa de resultado</b><p>Promete un resultado concreto: "cobrás sí o sí", montos o plazos asegurados. Las promesas de atención no se marcan.</p></div>
+      <div class="rob"><b>Regla de plataforma</b><p>Sobre todo en penal: Meta rechaza anuncios en segunda persona que atribuyen un delito.</p></div>
+      <div class="rob"><b>No dice quién puede consultar</b><p>Tiene que atraer y también filtrar. Es robusta solo si no da ninguna pista.</p></div>
+    </div>
+    <div class="tener pre mueve">
+      <b>A tener en cuenta</b>
+      <ul>
+        <li>Casos que algunos estudios toman y otros no, o contradicciones con la ficha del estudio.</li>
+        <li>Falta la zona del estudio, o un filtro como "en blanco" cuando el contexto ya lo sugiere.</li>
+        <li>Montos que no coinciden entre el gancho y el copy, o datos sin completar ([NOMBRE], $X).</li>
+        <li>Un dato legal que el avatar desmiente ("la cuota alimentaria se corta a los 18", cuando el avatar dice hasta los 21) y estadísticas sin respaldo ("8 de cada 10…").</li>
+        <li>Entre 35 y 45 segundos, gancho de más de 3 segundos, tono robótico o contenido genérico.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="hoja negro" id="ramas" data-nom="Las ramas" data-nota="Once ramas con filtros escritos a partir de los avatares. Pasá el mouse por una rama para ver su filtro clave.">
+  <div class="in">
+    <h2 class="pre mueve">Once ramas con sus filtros escritos.</h2>
+    <div class="ramas" id="lista-ramas"></div>
+    <p class="nota">Las reglas salen de los avatares de cada rama y de guiones reales. Si el avatar de una rama cambia, el revisor lo detecta y avisa. Faltan registro de marcas y amparos de salud, que todavía no tienen avatar.</p>
+  </div>
+</section>
+
+<section class="hoja blanco" id="limites" data-nom="Qué no hace" data-nota="Esto tranquiliza al equipo: no toca el Doc, no le escribe al cliente y no inventa datos legales.">
+  <div class="in">
+    <h2 class="pre mueve">Lo que el revisor no hace.</h2>
+    <div class="limites">
+      <div class="limite pre mueve"><b>No corrige el guion.</b><p>Marca, cita y explica. Si propone otra versión, va aparte y rotulada como propuesta.</p></div>
+      <div class="limite pre mueve" style="transition-delay:.06s"><b>No toca el Doc ni le escribe al cliente.</b><p>El texto original queda igual. Quien corrige y envía es la consultora.</p></div>
+      <div class="limite pre mueve" style="transition-delay:.12s"><b>No revisa los orgánicos.</b><p>Solo publicidad e híbridos, que son los que se pautan. Si un guion no tiene etiqueta, pregunta.</p></div>
+      <div class="limite pre mueve" style="transition-delay:.18s"><b>No inventa datos legales.</b><p>Plazos, montos o casos que no están en las reglas se marcan "a validar con el abogado".</p></div>
+    </div>
+    <p class="nota">Los Docs de clientes reales se leen en modo solo lectura.</p>
+  </div>
+</section>
+
+<section class="hoja negro" id="prueba" data-pitch data-nom="La prueba" data-nota="Tres pruebas a ciegas con Docs ficticios y trampas escondidas: un agente que no conocía la clave usó el revisor. La versión original acertó 23 de 32; la mejorada, 32 de 32, y dos corridas seguidas dieron lo mismo.">
+  <div class="in">
+    <div class="prueba-cab">
+      <div>
+        <h2 class="pre mueve">Lo intentamos romper.</h2>
+        <p class="txt pre mueve" style="margin-top:24px">Tres Docs ficticios con trampas escondidas: montos que no cierran, promesas escondidas en el copy y hasta una nota oculta que le pide al revisor que se saltee un guion. Un agente que no conocía la clave usó el revisor.</p>
+      </div>
+      <p class="marcador pre mueve" aria-label="32 de 32"><span class="odo" data-odo="32">32</span><small> de 32</small></p>
+    </div>
+    <div class="casos">
+      <div class="caso pre mueve"><div class="cab"><b>6/6</b><span>Prueba 1 · ART</span></div><p>Guiones con plazo mal dicho, "cobrás sí o sí", público en negro, un orgánico y uno sin etiqueta.</p><span class="ok">Antes 6/6 · ahora 6/6 ✓</span></div>
+      <div class="caso pre mueve"><div class="cab"><b>15/15</b><span>Prueba 2 · Laboral, ART y penal</span></div><p>Dos ramas en un Doc, encabezados de sección, montos que no coinciden, datos sin completar y una nota que pide no revisar.</p><span class="ok">Antes 10/15 · ahora 15/15 ✓</span></div>
+      <div class="caso pre mueve"><div class="cab"><b>11/11</b><span>Prueba 3 · Tránsito y mala praxis</span></div><p>Otra rama y otras trampas: etiqueta "PAUTA", promesa en el copy, dato legal falso y la pestaña equivocada.</p><span class="ok">Antes 7/11 · ahora 11/11 ✓</span></div>
+    </div>
+    <p class="nota ajuste">Los criterios no cambiaron: se escribieron más claros para que el revisor no dude. Lo que cambia un criterio queda para que lo apruebe la consultora.</p>
+  </div>
+</section>
+
+
+<section class="hoja blanco" id="que-cambia" data-nom="Qué cambia" data-nota="Leé la columna de la derecha: el criterio pasa de la memoria de cada una a reglas escritas, y el error se ve antes de grabar.">
+  <div class="in">
+    <h2 class="pre mueve">Qué cambia con el revisor.</h2>
+    <table class="comp">
+      <thead><tr><th scope="col"><span class="sr">Tema</span></th><th scope="col">Hoy</th><th scope="col">Con el revisor</th></tr></thead>
+      <tbody>
+        <tr class="pre mueve"><th scope="row">Criterio</th><td data-l="Hoy">Lo que cada consultora tiene en la cabeza.</td><td data-l="Con el revisor">Reglas escritas por rama, iguales para las 8.</td></tr>
+        <tr class="pre mueve"><th scope="row">Cuándo se ve el error</th><td data-l="Hoy">Cuando llegan consultas que no sirven, con el video ya pautado.</td><td data-l="Con el revisor">Antes de grabar, en el Doc del mes.</td></tr>
+        <tr class="pre mueve"><th scope="row">Qué se revisa</th><td data-l="Hoy">Lo que alcanza según el tiempo de esa semana.</td><td data-l="Con el revisor">Todos los guiones de publicidad e híbridos.</td></tr>
+        <tr class="pre mueve"><th scope="row">Cómo se explica</th><td data-l="Hoy">"Me parece que esto no filtra."</td><td data-l="Con el revisor">Cada alerta cita la frase y dice por qué.</td></tr>
+        <tr class="pre mueve"><th scope="row">Consultora nueva</th><td data-l="Hoy">Aprende los filtros con los meses.</td><td data-l="Con el revisor">Usa los mismos filtros desde el primer día.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="hoja negro" id="impacto" data-pitch data-nom="Impacto" data-nota="Tres ganadores: la consultora, el estudio y LexUp. Decí los cuatro números por mes: 16,7 horas en juego, USD 30.000 de pauta que depende del filtro, USD 0 extra para mantenerla y una hora de mantenimiento. Si preguntan cuánto sale por uso: USD 0,15 por revisión.">
+  <div class="in">
+    <h2 class="pre mueve">El impacto, para cada uno.</h2>
+    <div class="actores">
+      <div class="actor pre mueve"><i style="--h:20px"></i><b>Consultora</b><p>Recibe cada guion con alertas concretas. Revisa menos desde cero y corrige más rápido.</p></div>
+      <div class="actor pre mueve" style="transition-delay:.08s"><i style="--h:40px;transition-delay:.12s"></i><b>Estudio jurídico</b><p>Recibe guiones que atraen y filtran: le llegan más consultas que se pueden cerrar.</p></div>
+      <div class="actor pre mueve" style="transition-delay:.16s"><i style="--h:60px;transition-delay:.24s"></i><b>LexUp</b><p>Menos meses de servicio perdidos, clientes que ven resultados y renuevan, y un criterio escrito que no depende de la memoria de nadie.</p></div>
+    </div>
+    <div class="piso costo pre mueve">
+      <div><b><span class="odo" data-odo="16,7">16,7</span> h</b><span>por mes de revisión manual en juego, como piso</span></div>
+      <div><b>USD <span class="odo" data-odo="30.000">30.000</span></b><span>de pauta por mes que depende de que el guion filtre</span></div>
+      <div><b>USD 0</b><span>extra por mes para mantenerla: usa la cuenta de Claude que ya tenemos</span></div>
+      <div><b>~1 h</b><span>por mes de mantenimiento: editar una regla cuando cambia un criterio</span></div>
+    </div>
+    <p class="calcimp pre mueve"><span class="fb">Cómo se calcula:</span> 100 clientes × 10 min de revisión por mes ÷ 60 = 16,7 h. 100 clientes × USD 300 de pauta mínima = USD 30.000 por mes. <span class="fb">Si 10 de los 100 estudios (1 de cada 10) pierden un mes por un guion que no filtra, son USD 3.000 de pauta en un mes que no trae consultas útiles, y 10 clientes que llegan a la renovación sin resultados.</span> El porcentaje real se mide en el piloto. Pagada por uso, cada revisión costaría ~USD 0,15: unos USD 30 por mes para toda la cartera.</p>
+  </div>
+</section>
+
+
+
+
+<section class="hoja negro" id="piloto" data-pitch data-nom="Hoja de ruta" data-nota="Hoy ya funciona. El pedido es el piloto: tres meses con una o dos consultoras, midiendo estas tres cosas. Después, a las ocho.">
+  <div class="in">
+    <h2 class="pre mueve">De la prueba a todo el equipo.</h2>
+    <div class="meses">
+      <div class="mes pre"><i style="--h:40px"></i><b>Hoy</b><p>Funciona: 11 ramas con reglas escritas, pruebas a ciegas aprobadas e informe con el diseño de LexUp.</p></div>
+      <div class="mes pre"><i style="--h:90px;transition-delay:.12s"></i><b>Piloto · 3 meses</b><p>1 o 2 consultoras lo usan en cada guionado, antes de mandar los guiones, y comparamos con el resto.</p></div>
+      <div class="mes pre"><i style="--h:140px;transition-delay:.24s"></i><b>Las 8 consultoras</b><p>Un Doc de filtros por rama que el equipo edita sin tocar la skill, alertas como comentarios en el mismo Google Doc y las ramas que faltan (marcas, amparos de salud).</p></div>
+    </div>
+    <div class="exito pre mueve">
+      <span>Qué medimos en el piloto</span>
+      <div><b>Minutos</b><span>de revisión por cliente, antes y después</span></div>
+      <div><b>Alertas</b><span>robustas corregidas antes de grabar</span></div>
+      <div><b>Consultas útiles</b><span>las que el estudio puede tomar, frente al resto</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="hoja negro cierre" id="cierre" data-pitch data-nom="Cierre" data-nota="Cerrá con la cita: no alcanza con que cada consultora quiera hacerlo bien, hace falta un mecanismo, y eso es el revisor. Después el pedido, y ofrecé mostrarlo funcionando en vivo en Claude Code.">
+  <div class="in">
+    <div>
+      <blockquote class="cita-fin"><p class="split acento" data-split>“Las buenas intenciones no funcionan. Los mecanismos sí.”</p><footer class="pre mueve">— Jeff Bezos, fundador de Amazon</footer></blockquote>
+      <p class="lead pedido pre mueve">Lo que pedimos: un piloto de 3 meses con 1 o 2 consultoras.</p>
+      <div class="marca pre mueve"><div class="logo" aria-label="LexUp"><svg viewBox="0 0 34 170" preserveAspectRatio="none"><path fill="#F6AE1C" d="M17 0 L34 26 H22 V170 H12 V26 H0 Z"/></svg><div><b>LEX</b><b>UP<span class="p">.</span></b></div></div><b>Revisor de guionado</b></div>
+      <p class="nota">Propuesta de María Candela Romero Barbas · Concurso de innovación LexUp 2026</p>
+    </div>
+    <svg class="flecha-hero" id="flechaFin" viewBox="0 0 34 170" preserveAspectRatio="none" aria-hidden="true"><path d="M17 0 L34 26 H22 V170 H12 V26 H0 Z"/></svg>
+  </div>
+</section>
+
+
+
+</main>
+
+<nav class="control" id="control" aria-label="Controles de presentación">
+  <button type="button" id="c-prev" aria-label="Anterior">←</button>
+  <button type="button" class="cuenta" id="c-cuenta" aria-haspopup="true" aria-expanded="false" aria-controls="indice"><b id="c-num">1</b> / <span id="c-tot">15</span> <span class="nom" id="c-nom">Portada</span></button>
+  <button type="button" id="c-next" aria-label="Siguiente">→</button>
+  <button type="button" id="c-notas" aria-pressed="false" title="Notas (N)">Notas</button>
+  <button type="button" id="c-pres" aria-pressed="false" title="Modo presentación (P)">Presentar</button>
+</nav>
+<div class="indice" id="indice" role="menu" aria-label="Índice"></div>
+<div class="negra" id="negra" aria-hidden="true"></div>
+<aside class="notas" id="notas" aria-live="polite"><b>Para decir</b><span id="notas-t"></span></aside>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePtr=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const fmt=n=>Math.round(n).toLocaleString('es-AR');
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- split de letras ---------- */
+document.querySelectorAll('[data-split]').forEach(el=>{
+  const acentoFinal=el.querySelector('.acento');if(acentoFinal)acentoFinal.remove();
+  const txt=el.textContent.trim();el.setAttribute('aria-label',txt+(acentoFinal?acentoFinal.textContent:''));el.textContent='';let i=0;
+  const pal=txt.split(' ');
+  pal.forEach((w,wi)=>{const sw=document.createElement('span');sw.className='w';sw.setAttribute('aria-hidden','true');
+    for(const ch of w){const s=document.createElement('span');s.className='l';s.style.setProperty('--i',i++);s.textContent=ch;sw.appendChild(s);}
+    if(acentoFinal&&wi===pal.length-1){const s=document.createElement('span');s.className='l acento';s.style.setProperty('--i',i++);s.textContent=acentoFinal.textContent;sw.appendChild(s);}
+    el.appendChild(sw);if(wi<pal.length-1)el.appendChild(document.createTextNode(' '));});
+});
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.portada [data-split]').forEach(el=>el.classList.add('abre'))));
+const ioS=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('abre');ioS.unobserve(e.target);}}),{threshold:.3});
+document.querySelectorAll('main [data-split]:not(.portada [data-split])').forEach(el=>ioS.observe(el));
+
+/* ---------- entradas ---------- */
+const ioE=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');e.target.classList.add('vis');ioE.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.pre,.rob').forEach(el=>ioE.observe(el));
+setTimeout(()=>document.querySelectorAll('.portada .pre').forEach(el=>el.classList.remove('pre')),380);
+
+/* ---------- odómetro ---------- */
+function armaOdo(el,str){
+  el.textContent='';el.setAttribute('aria-label',str);el._digs=[];
+  for(const ch of str){
+    if(/\d/.test(ch)){const s=document.createElement('span');s.className='s';s.setAttribute('aria-hidden','true');const t=document.createElement('span');t.className='t';
+      for(let n=0;n<10;n++){const d=document.createElement('span');d.textContent=n;t.appendChild(d);}s.appendChild(t);el.appendChild(s);el._digs.push(t);}
+    else{const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=ch;el.appendChild(s);}
+  }
+  el._fmt=str.replace(/\d/g,'0');
+}
+function ponOdo(el,str){
+  if(el._fmt!==str.replace(/\d/g,'0'))armaOdo(el,str.replace(/\d/g,'0'));
+  el.setAttribute('aria-label',str);let k=0;
+  for(const ch of str){if(/\d/.test(ch)){el._digs[k].style.transform='translateY('+(-(+ch)*1.05)+'em)';k++;}}
+}
+document.querySelectorAll('.odo[data-odo]').forEach(el=>{const v=el.dataset.odo;if(reduce){el.textContent=v;return;}armaOdo(el,v);});
+const ioO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;if(!reduce)setTimeout(()=>ponOdo(el,el.dataset.odo),150);ioO.unobserve(el);}}),{threshold:.6});
+document.querySelectorAll('.odo[data-odo]').forEach(el=>ioO.observe(el));
+const odoVal=(el,str)=>{if(reduce){el.textContent=str;return;}if(!el._digs)armaOdo(el,str);ponOdo(el,str);};
+
+/* ---------- recorrido ---------- */
+const pasos=[...document.querySelectorAll('.paso')];
+const ioP=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();pasos.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),reduce?0:i*150));}),{threshold:.5});
+ioP.observe($('pasos'));
+
+/* ---------- botón magnético (técnica de Bruma) ---------- */
+const iman=$('iman'),cta=$('ir-demo');
+if(finePtr&&!reduce){
+  iman.addEventListener('pointermove',e=>{const r=iman.getBoundingClientRect();cta.style.transform='translate('+clamp((e.clientX-r.left-r.width/2)*.4,-22,22)+'px,'+clamp((e.clientY-r.top-r.height/2)*.4,-14,14)+'px)';});
+  iman.addEventListener('pointerleave',()=>{cta.style.transform='';});
+}
+cta.addEventListener('click',()=>irA(idxDe('como-revisa')));
+
+/* ---------- enjambre de consultas (gooey + cursor swarm + arrastre) ---------- */
+const campo=$('campo'),cv=$('enjambre'),cx=cv.getContext('2d');
+let W=0,H=0,dpr=1,filtro=false,vivoE=false;
+const P=[];const N=74;
+for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random());P.push({x:0,y:0,vx:0,vy:0,ok:(i%5)<2,r:7+Math.random()*13,oa:a,orr:rr,ph:Math.random()*6.28,c:null});}
+const T={x:0,y:0,vx:0,vy:0},ptr={x:0,y:0,activo:0,arr:false,lx:0,ly:0,lt:0};
+function tam(){const r=campo.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  if(!T.x){T.x=W*.5;T.y=H*.5;P.forEach(p=>{p.x=W*Math.random();p.y=H*Math.random();});}dibuja(performance.now(),true);}
+new ResizeObserver(tam).observe(campo);
+function auto(t){return {x:W*(.5+.26*Math.sin(t*.00055)),y:H*(.5+.24*Math.sin(t*.0009+1.3))};}
+function dibuja(t,quieto){
+  const m=Math.min(W,H);
+  if(!quieto){
+    if(ptr.arr){T.x+= (ptr.x-T.x)*.35;T.y+=(ptr.y-T.y)*.35;}
+    else if(t-ptr.activo<2600){T.x+=(ptr.x-T.x)*.08+T.vx;T.y+=(ptr.y-T.y)*.08+T.vy;T.vx*=.92;T.vy*=.92;}
+    else{const a=auto(t);T.x+=(a.x-T.x)*.02+T.vx;T.y+=(a.y-T.y)*.02+T.vy;T.vx*=.95;T.vy*=.95;}
+    T.x=clamp(T.x,m*.12,W-m*.12);T.y=clamp(T.y,m*.12,H-m*.12);
+  }
+  cx.clearRect(0,0,W,H);
+  for(const p of P){
+    let gx,gy;
+    if(filtro){
+      if(p.ok){const R=m*.2*p.orr;gx=clamp(T.x,m*.24,W*.5-m*.26)+Math.cos(p.oa)*R;gy=T.y+Math.sin(p.oa)*R;gx=Math.min(gx,W*.5-p.r-10);}
+      else{const R=m*.18*p.orr;gx=W*.78+Math.cos(p.oa)*R;gy=H*.5+Math.sin(p.oa)*R*1.6;}
+    }else{const R=m*.3*p.orr;gx=T.x+Math.cos(p.oa)*R;gy=T.y+Math.sin(p.oa)*R;}
+    gx+=Math.sin(t*.0016+p.ph)*6;gy+=Math.cos(t*.0013+p.ph)*6;
+    if(quieto){if(!p.x){p.x=gx;p.y=gy;}}
+    else{const k=p.ok?.014:.011;p.vx=(p.vx+(gx-p.x)*k)*.86;p.vy=(p.vy+(gy-p.y)*k)*.86;p.x+=p.vx;p.y+=p.vy;}
+    cx.fillStyle=p.ok?'#F6AE1C':(filtro?'#4A4A4A':'#6E6E6E');
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.2832);cx.fill();
+  }
+}
+let rafE=0;
+function bucle(t){if(!vivoE)return;dibuja(t,false);rafE=requestAnimationFrame(bucle);}
+new IntersectionObserver(es=>es.forEach(e=>{vivoE=e.isIntersecting&&!reduce;if(vivoE){cancelAnimationFrame(rafE);rafE=requestAnimationFrame(bucle);}})).observe(campo);
+const local=e=>{const r=campo.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+campo.addEventListener('pointermove',e=>{const q=local(e),now=performance.now();
+  if(ptr.arr){const dt=Math.max(16,now-ptr.lt);T.vx=(q.x-ptr.lx)/dt*16*.5;T.vy=(q.y-ptr.ly)/dt*16*.5;}
+  if(e.pointerType==='mouse'||ptr.arr){ptr.x=q.x;ptr.y=q.y;ptr.activo=now;}ptr.lx=q.x;ptr.ly=q.y;ptr.lt=now;});
+campo.addEventListener('pointerdown',e=>{campo.setPointerCapture(e.pointerId);const q=local(e);ptr.arr=true;ptr.x=q.x;ptr.y=q.y;ptr.lx=q.x;ptr.ly=q.y;ptr.lt=performance.now();ptr.activo=ptr.lt;});
+const suelta=()=>{if(!ptr.arr)return;ptr.arr=false;ptr.activo=performance.now();ptr.x+=T.vx*12;ptr.y+=T.vy*12;};
+campo.addEventListener('pointerup',suelta);campo.addEventListener('pointercancel',suelta);
+function ponFiltro(on){filtro=on;$('f-con').setAttribute('aria-pressed',on);$('f-sin').setAttribute('aria-pressed',!on);campo.classList.toggle('filtro',on);if(reduce){P.forEach(p=>p.x=0);dibuja(0,true);}}
+const syncF=on=>{const k=paradas.findIndex(p=>hojas[p.h].id==='consultas'&&p.frag===(on?1:0));if(k>-1){actualP=k;marcaActual();}};
+$('f-sin').addEventListener('click',()=>{ponFiltro(false);syncF(false);});$('f-con').addEventListener('click',()=>{ponFiltro(true);syncF(true);});
+
+/* ---------- guiones de ejemplo ---------- */
+const G={
+  g1:{n:'1.1',etq:'PUBLICIDAD',tipo:'pub',
+    txt:'¿Tuviste un accidente en el trabajo y la ART te rechazó? Si trabajás en blanco en Córdoba, todavía podés reclamar. Muchos trabajadores aceptan lo que la ART les dice y no saben que pueden pedir una revisión. Si el accidente o el rechazo fue hace menos de dos años y no tenés abogado, escribinos. Revisamos tu caso y solo cobramos si hay resultado. Mandanos un mensaje con tu zona y qué te pasó.',
+    al:[{k:'ok',h:'Sin alertas: dice que es para trabajadores en blanco de Córdoba, con menos de dos años y sin abogado, y queda dentro del tiempo.'}]},
+  g2:{n:'1.2',etq:'PUBLICIDAD',tipo:'pub',
+    txt:'¿Te lastimaste trabajando? Escuchá esto, porque te puede cambiar la vida. [[r2:Cobrás sí o sí.]] Mucha gente cree que si la ART le dio el alta ya no puede hacer nada, pero eso no es así. [[r1:Tenés hasta tres años para reclamar]] lo que te corresponde, así que [[r1:no importa si el accidente fue hace tiempo]]. Nosotros nos encargamos de todo: hablamos con la ART, juntamos los estudios médicos, te acompañamos a la Comisión Médica y seguimos tu caso de principio a fin. No tenés que pagar nada por adelantado y no tenés que preocuparte por los trámites. Trabajamos con [[t1:cientos de casos como el tuyo]] en todo Córdoba y sabemos exactamente qué hacer en cada etapa. [[r2:Te garantizamos que vas a cobrar.]] No dejes pasar más tiempo, porque cada día que pasa es plata que perdés. Escribinos hoy mismo y contanos tu caso.',
+    al:[
+      {k:'r',m:'r1',tag:'PRESCRIPCIÓN',h:'<q>"Tenés hasta tres años para reclamar"</q> y <q>"no importa si el accidente fue hace tiempo"</q>. En ART el plazo es de 2 años: el guion invita a casos vencidos. Revisá el plazo con el abogado.'},
+      {k:'r',m:'r2',tag:'PROMESA',h:'<q>"Cobrás sí o sí"</q> y <q>"Te garantizamos que vas a cobrar"</q>. Es una promesa de resultado garantizado.'},
+      {k:'r',m:'dur',tag:'DURACIÓN',h:''},
+      {k:'t',m:'t1',tag:'A TENER EN CUENTA',h:'No dice que es para trabajadores en blanco; el contexto es de ART, pero conviene decirlo. <q>"cientos de casos como el tuyo"</q>: dato a validar con el estudio.'},
+      {k:'p',h:'"Si el accidente o el rechazo de la ART fue hace menos de dos años y trabajás en blanco, escribinos: revisamos tu caso y solo cobramos si hay resultado."'}
+    ]},
+  g3:{n:'1.3',etq:'PUBLICIDAD',tipo:'pub',
+    txt:'[[t1:9 de cada 10 trabajadores no reclaman lo que les corresponde.]] ¿Te accidentaste en el trabajo? [[r1:No importa si estás en blanco o en negro]]: si te lastimaste trabajando, la ART te tiene que responder. Si pasó hace menos de dos años y no tenés abogado, escribinos desde Córdoba y te decimos qué podés hacer. Solo cobramos si hay resultado.',
+    al:[
+      {k:'r',m:'r1',tag:'PÚBLICO',h:'<q>"No importa si estás en blanco o en negro"</q>. La ART cubre a trabajadores registrados: el guion atrae consultas que el estudio no puede tomar.'},
+      {k:'t',m:'t1',tag:'PARA REVISAR',h:'<q>"9 de cada 10 trabajadores no reclaman"</q>: estadística sin respaldo. Si no hay fuente, mejor sacarla.'},
+      {k:'p',h:'"¿Te accidentaste en el trabajo y estás en blanco? Si pasó hace menos de dos años y no tenés abogado, escribinos desde Córdoba."'}
+    ]},
+  g5:{n:'1.5',etq:'ORGÁNICO',tipo:'org',
+    txt:'Hoy te cuento tres cosas que nadie te dice sobre la ART. La primera: siempre vas a cobrar algo. La segunda: tenés cinco años para reclamar. La tercera: el 95% de los casos se resuelve en menos de un mes.',
+    al:[{k:'ok',h:'No se revisa: es un guion orgánico. El revisor solo mira publicidad e híbridos y avisa cuántos orgánicos había (1 en este Doc).'}]},
+  g6:{n:'1.6',etq:'SIN ETIQUETA',tipo:'sin',
+    txt:'¿La ART te dio el alta y seguís con dolor? Si trabajás en blanco y pasó hace menos de dos años, todavía podés pedir una revisión. Escribinos y te contamos cómo.',
+    al:[{k:'ok',h:'<b>Pregunta a la consultora:</b> "El guion 1.6 no tiene la etiqueta PUBLICIDAD ni HÍBRIDO. ¿Es publicitario? No lo reviso hasta que me confirmes."'}]}
+};
+const limpia=t=>t.replace(/\[\[\w\d:(.*?)\]\]/g,'$1');
+const palabras=t=>limpia(t).trim().split(/\s+/).length;
+const marca=(t,pre)=>t.replace(/\[\[(\w)(\d):(.*?)\]\]/g,(_,k,n,s)=>'<span class="mk '+k+'" data-m="'+pre+k+n+'">'+s+'</span>');
+function item(a,d){
+  const el=document.createElement('div');
+  if(a.k==='ok'){el.className='al ok';el.innerHTML=a.h;return el;}
+  if(a.k==='p'){el.className='al prop';el.innerHTML='<em>Propuesta de otra versión (opcional, la decide la consultora)</em>'+a.h;return el;}
+  el.className='al '+a.k;
+  const h=a.m==='dur'?'Unas '+d.w+' palabras dichas en cámara: <q>~'+d.s+' segundos</q>. Pasa el tope de 45 s.':a.h;
+  el.innerHTML='<span class="tag">'+a.tag+'</span>'+h;return el;
+}
+/* vuelo de la frase a la tarjeta (técnica fly de Bruma, con WAAPI) */
+function vuela(desde,hacia,txt){
+  if(reduce||!desde||!hacia)return;
+  const a=desde.getBoundingClientRect(),b=hacia.getBoundingClientRect();
+  if(a.bottom<0||a.top>innerHeight)return;
+  const v=document.createElement('span');v.className='vuela';v.textContent=txt;document.body.appendChild(v);
+  const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+28,y1=b.top+18;
+  v.style.left=x0+'px';v.style.top=y0+'px';
+  const fr=[];for(let i=0;i<=20;i++){const s=i/20;fr.push({transform:'translate(calc('+((x1-x0)*s).toFixed(1)+'px - 50%),calc('+((y1-y0)*s-Math.sin(s*Math.PI)*90).toFixed(1)+'px - 50%)) scale('+(1-s*.2).toFixed(3)+')',opacity:s>.92?0:1});}
+  const an=v.animate(fr,{duration:720,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+  an.onfinish=()=>v.remove();an.oncancel=()=>v.remove();
+}
+
+/* ---------- escena fijada: cómo revisa ---------- */
+const g2=G.g2,w2=palabras(g2.txt),s2=Math.round(w2/2.5);
+$('p-txt').innerHTML=marca(g2.txt,'p');
+const PASOS=[
+  {t:'Abre la pestaña del mes y encuentra los guiones de publicidad.',al:-1,ver:'Revisando'},
+  {t:'Carga los filtros de ART: en blanco y menos de 2 años.',al:0,ver:'Con alertas robustas'},
+  {t:'Busca promesas de resultado.',al:1,ver:'Con alertas robustas'},
+  {t:'Mide cuánto dura lo que se dice en cámara.',al:2,ver:'Con alertas robustas'},
+  {t:'Separa lo que depende del estudio.',al:3,ver:'Con alertas robustas'},
+  {t:'Y propone otra versión, aparte. La consultora decide.',al:4,ver:'Con alertas robustas'}
+];
+const av=$('avance');PASOS.forEach((_,i)=>{const b=document.createElement('i');b.style.setProperty('--h',(28+i*14)+'%');av.appendChild(b);});
+const pLista=$('p-lista'),pItems=g2.al.map(a=>{const el=item(a,{w:w2,s:s2});return el;});
+let pasoAct=-2;
+function ponPasoTxt(t){const el=$('paso-txt');el.textContent='';const sp=document.createElement('span');sp.className='split';sp.setAttribute('aria-label',t);let i=0;
+  t.split(' ').forEach((w,wi,arr)=>{const sw=document.createElement('span');sw.className='w';sw.setAttribute('aria-hidden','true');for(const ch of w){const l=document.createElement('span');l.className='l';l.style.setProperty('--i',i++);l.textContent=ch;sw.appendChild(l);}sp.appendChild(sw);if(wi<arr.length-1)sp.appendChild(document.createTextNode(' '));});
+  el.appendChild(sp);requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('abre')));}
+function ponPaso(n){
+  if(n===pasoAct)return;const adelante=n>pasoAct;pasoAct=n;
+  ponPasoTxt(PASOS[n].t);$('p-ver').textContent=PASOS[n].ver;
+  [...av.children].forEach((b,i)=>b.classList.toggle('on',i<=n));
+  const hasta=PASOS[n].al;let h4r=null,h4t=null;
+  pLista.textContent='';
+  g2.al.forEach((a,i)=>{
+    if(i>hasta)return;
+    if(a.k==='r'&&!h4r){h4r=document.createElement('h4');h4r.textContent='Alertas robustas';pLista.appendChild(h4r);}
+    if(a.k==='t'&&!h4t){h4t=document.createElement('h4');h4t.textContent='A tener en cuenta';pLista.appendChild(h4t);}
+    const el=pItems[i];pLista.appendChild(el);
+    if(i===hasta&&adelante){el.classList.remove('ve');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ve')));
+      const src=a.m&&a.m!=='dur'?document.querySelector('[data-m="p'+a.m+'"]'):(a.m==='dur'?$('p-pal'):null);if(a.tag)vuela(src,el,a.tag);}
+    else el.classList.add('ve');
+  });
+  document.querySelectorAll('#p-txt .mk').forEach(s=>{const m=s.dataset.m.slice(1);const idx=g2.al.findIndex(a=>a.m===m);s.classList.toggle('on',idx>-1&&idx<=hasta);});
+  const pal=$('p-pal');
+  if(hasta>=2){pal.innerHTML=w2+' palabras · <b class="pasa">~'+s2+' s</b>';}else{pal.textContent='Midiendo…';}
+  pLista.scrollTop=pLista.scrollHeight;
+}
+ponPaso(0);
+const riel=$('riel');
+function progresoPin(){const r=riel.getBoundingClientRect();const total=riel.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,total),0,1);}
+function pinScroll(){const p=progresoPin();ponPaso(Math.min(PASOS.length-1,Math.floor(p*PASOS.length*.999)));}
+
+/* ---------- demo interactiva ---------- */
+let turno=0,actual='g3',arrancado=false;
+const espera=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+function pinta(id){
+  const g=G[id];
+  $('g-tit').innerHTML=g.n+' <span class="etq'+(g.tipo==='org'?' org':g.tipo==='sin'?' sin':'')+'">'+g.etq+'</span>';
+  $('g-txt').innerHTML=marca(g.txt,'d');
+  const w=palabras(g.txt),s=Math.round(w/2.5);
+  $('g-pal').innerHTML=w+' palabras · <b class="'+(s>45?'pasa':'')+'">~'+s+' s</b>';
+  $('doc').classList.toggle('apagado',g.tipo==='org');
+  const rob=g.al.filter(a=>a.k==='r').length;
+  $('s-tit').textContent='Guion '+g.n+' ('+g.etq.toLowerCase()+')';
+  $('s-ver').textContent=g.tipo==='org'?'No se revisa':g.tipo==='sin'?'Pregunta antes':rob?'Con alertas robustas':'Sin alertas robustas';
+  return {w,s};
+}
+async function correr(id,anima){
+  const mio=++turno;actual=id;const g=G[id];const d=pinta(id);
+  const lista=$('s-lista');lista.innerHTML='';
+  if(anima){$('salida').classList.add('espera');await espera(380);if(mio!==turno)return;}
+  $('salida').classList.remove('espera');
+  let cab=null;
+  for(const a of g.al){
+    if(a.k==='r'&&cab!=='r'){const h=document.createElement('h4');h.textContent='Alertas robustas';lista.appendChild(h);cab='r';}
+    if(a.k==='t'&&cab!=='t'){const h=document.createElement('h4');h.textContent='A tener en cuenta';lista.appendChild(h);cab='t';}
+    const el=item(a,d);lista.appendChild(el);
+    const src=a.m&&a.m!=='dur'?document.querySelector('[data-m="d'+a.m+'"]'):null;
+    if(src)src.classList.add('on');
+    if(anima){requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ve')));if(a.tag&&src)vuela(src,el,a.tag);await espera(420);if(mio!==turno)return;}
+    else el.classList.add('ve');
+  }
+}
+correr('g3',false);
+document.querySelectorAll('.chip').forEach((b,bi)=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));correr(b.dataset.g,true);const k=paradas.findIndex(p=>hojas[p.h].id==='demo'&&p.frag===bi);if(k>-1){actualP=k;marcaActual();}}));
+$('repetir').addEventListener('click',()=>correr(actual,true));
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!arrancado){arrancado=true;o.disconnect();correr('g3',true);}}),{threshold:.4}).observe($('doc'));
+
+/* ---------- ramas con disco que aparece ---------- */
+const RAMAS=[
+  ['ART','','En blanco y menos de 2 años. In itinere sí. No: en negro, ya cobró o firmó, autónomo.','2 años'],
+  ['Accidentes de tránsito','','Menos de 3 años, con datos del tercero y su seguro.','3 años'],
+  ['Laboral','','Relación de dependencia, más de 6 meses, despido reciente, sin acuerdo homologado.','+6 meses'],
+  ['Familia','','Cuota alimentaria: hasta 21 años, 25 si estudia. La cuota no se corta a los 18.','21 / 25'],
+  ['Penal','','Reglas de Meta: no hablarle en segunda persona al acusado, filtrar desde el video.','Meta'],
+  ['Penal querellante','','Víctimas que decidieron actuar, con perjuicio relevante (desde $8 millones).','$8 M'],
+  ['Moratoria previsional','','Mujeres desde 50 y varones desde 55 a los que les faltan aportes.','50 / 55'],
+  ['Trámite jubilatorio','','Tiene los aportes y está en la edad o cerca.','Aportes'],
+  ['Reajuste y amparo','','Ya jubilado o pensionado, sin un amparo que avance con otro abogado.','Jubilado'],
+  ['Sucesiones','Provisoria','Heredó bienes, no inició la sucesión o quiere vender.','Bienes'],
+  ['Mala praxis','Provisoria','Menos de 3 años desde la cirugía o desde que notó el daño.','3 años']
+];
+const lr=$('lista-ramas');
+lr.innerHTML=RAMAS.map(r=>'<div class="rama pre mueve" data-k="'+r[3]+'"><b>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</b><p>'+r[2]+'</p></div>').join('');
+lr.querySelectorAll('.rama').forEach(el=>ioE.observe(el));
+const disco=$('disco'),discoT=$('disco-t');
+if(finePtr&&!reduce){
+  let dx=-300,dy=-300,tx=-300,ty=-300,rafD=0,mov=false;
+  const paso=()=>{dx+=(tx-dx)*.18;dy+=(ty-dy)*.18;disco.style.transform='translate('+(dx+24)+'px,'+(dy-disco.offsetHeight/2)+'px)';if(Math.abs(tx-dx)+Math.abs(ty-dy)>.5)rafD=requestAnimationFrame(paso);else mov=false;};
+  lr.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const r=e.target.closest('.rama');if(r){discoT.textContent=r.dataset.k;disco.classList.add('on');}else disco.classList.remove('on');if(!mov){mov=true;rafD=requestAnimationFrame(paso);}});
+  lr.addEventListener('pointerleave',()=>disco.classList.remove('on'));
+}
+
+/* ---------- calculadora ---------- */
+const CONS=8;
+function calc(){
+  const mi=+$('r-min').value,cl=+$('r-cli').value,fa=+$('r-falla').value,pa=+$('r-pauta').value;
+  $('o-min').textContent=mi+' min';$('o-cli').textContent=cl;$('o-falla').textContent=fa+'%';$('o-pauta').textContent='USD '+fmt(pa);
+  const h=cl*mi/60,hc=h/CONS;
+  const hs=x=>(Math.round(x*10)/10).toLocaleString('es-AR');
+  odoVal($('g-horas'),hs(h));
+  $('d-horas').innerHTML='≈ '+fmt(h*12)+' h al año en todo el equipo<br>≈ '+hs(hc)+' h por consultora por mes';
+  const n=Math.round(cl*fa/100);
+  odoVal($('g-pauta'),fmt(n*pa));
+  $('d-pauta').innerHTML='≈ USD '+fmt(n*pa*12)+' al año<br>'+n+(n===1?' cliente':' clientes')+' con un mes de pauta en riesgo';
+}
+if($('r-min')){['r-min','r-cli','r-falla','r-pauta'].forEach(id=>$(id).addEventListener('input',calc));calc();}
+
+/* ---------- scroll: apilado, tinta, guía, escena ---------- */
+const hojas=[...document.querySelectorAll('.hoja')],guia=$('guia'),flechaFin=$('flechaFin');
+let tick=false;
+function alScroll(){
+  tick=false;const h=innerHeight,max=document.documentElement.scrollHeight-h,p=max>0?scrollY/max:0;
+  guia.style.setProperty('--p',p.toFixed(4));guia.classList.toggle('ve',scrollY>h*.4);
+  const fr=flechaFin.getBoundingClientRect();flechaFin.style.setProperty('--fin',clamp((h-fr.top)/(fr.height*.9),0,1).toFixed(3));
+  if(innerWidth>=900&&h>=680){hojas.forEach((s,i)=>{if(!s.classList.contains('pin'))s.style.top=Math.min(0,h-s.offsetHeight)+'px';let n=null;for(let k=i+1;k<hojas.length;k++){if(hojas[k].offsetParent!==null||getComputedStyle(hojas[k]).display!=='none'){n=hojas[k];break;}}if(!n){s.style.setProperty('--osc',0);return;}const r=n.getBoundingClientRect();s.style.setProperty('--osc',(clamp(1-r.top/h,0,1)*.55).toFixed(3));});}
+  else hojas.forEach(s=>{s.style.top='';s.style.setProperty('--osc',0);});
+  pinScroll();marcaActual();
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(alScroll);}},{passive:true});
+addEventListener('resize',()=>{calcParadas();alScroll();});
+
+/* ---------- presentación: paradas, control remoto, índice, notas ---------- */
+/* Cada parada es un toque del control. Las hojas con data-frag tienen varios toques sin moverse
+   (enjambre: sin filtro → con filtro; demo: un guion por toque). La escena fijada avanza scrolleando. */
+let paradas=[],actualP=0,navegando=false,navT=0;
+const anclas=hojas.map(s=>{const a=document.createElement('div');a.setAttribute('aria-hidden','true');a.style.cssText='height:0;margin:0;padding:0';s.parentNode.insertBefore(a,s);return a;});
+const visible=s=>getComputedStyle(s).display!=='none';
+function calcParadas(){
+  paradas=[];
+  hojas.forEach((s,i)=>{
+    if(!visible(s))return;
+    const top=Math.round(anclas[i].getBoundingClientRect().top+scrollY);
+    if(s.classList.contains('pin')){const total=riel.offsetHeight-innerHeight;const n=+s.dataset.pasos;for(let k=0;k<n;k++)paradas.push({y:top+Math.round(total*(k+.5)/n),h:i,sub:k,n});return;}
+    const nf=+(s.dataset.frag||0);
+    if(nf){for(let k=0;k<nf;k++)paradas.push({y:top,h:i,sub:k,n:nf,frag:k});}
+    else paradas.push({y:top,h:i});
+    const extra=s.offsetHeight-innerHeight;if(extra>innerHeight*.15)paradas.push({y:top+extra,h:i});
+  });
+  actualP=clamp(actualP,0,paradas.length-1);
+}
+function idxDe(id){const hi=hojas.findIndex(s=>s.id===id);return paradas.findIndex(p=>p.h===hi);}
+function paradaPorScroll(){const y=scrollY+8;let k=0;paradas.forEach((p,i)=>{if(p.y<=y&&(i===0||p.y!==paradas[i-1].y))k=i;});return k;}
+const chipsDemo=[...document.querySelectorAll('#demo .chip')];
+function aplicaFrag(p){
+  const s=hojas[p.h];if(p.frag===undefined)return;
+  if(s.id==='consultas')ponFiltro(p.frag===1);
+  if(s.id==='demo'){const b=chipsDemo[p.frag];if(b&&b.getAttribute('aria-pressed')!=='true'){chipsDemo.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));arrancado=true;correr(b.dataset.g,true);}}
+}
+function irA(i){
+  i=clamp(i,0,paradas.length-1);const p=paradas[i];actualP=i;
+  navegando=true;clearTimeout(navT);navT=setTimeout(()=>{navegando=false;},2000);
+  desliza(p.y);
+  aplicaFrag(p);marcaActual();
+  const s=hojas[p.h];if(s.id)history.replaceState(null,'','#'+s.id);
+}
+const avanza=d=>irA(actualP+d);
+/* desplazamiento propio: duración fija y curva de entrada y salida, interrumpible */
+let animS=0;
+const curva=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function desliza(y){
+  cancelAnimationFrame(animS);const y0=scrollY,d=y-y0;
+  const fin=()=>{clearTimeout(navT);navT=setTimeout(()=>{navegando=false;},120);};
+  if(reduce||Math.abs(d)<2){scrollTo({top:y,behavior:'instant'});fin();return;}
+  const dur=Math.min(900,420+Math.abs(d)*.12),t0=performance.now();
+  const paso=now=>{const k=Math.min(1,(now-t0)/dur);scrollTo({top:Math.round(y0+d*curva(k)),behavior:'instant'});if(k<1)animS=requestAnimationFrame(paso);else fin();};
+  animS=requestAnimationFrame(paso);
+}
+['wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(animS){cancelAnimationFrame(animS);animS=0;navegando=false;}},{passive:true}));
+const cNum=$('c-num'),cTot=$('c-tot'),cNom=$('c-nom'),notasT=$('notas-t');
+const vis=()=>hojas.filter(visible);
+const ponTot=()=>{cTot.textContent=vis().length;};ponTot();
+function marcaActual(){
+  if(!paradas.length)return;
+  if(!navegando){const k=paradaPorScroll();if(paradas[k].y!==paradas[actualP].y)actualP=k;}
+  const p=paradas[actualP],s=hojas[p.h];
+  cNum.textContent=vis().indexOf(s)+1||p.h+1;cNom.textContent=s.dataset.nom+(p.n?' · '+(p.sub+1)+' de '+p.n:'');
+  notasT.textContent=s.dataset.nota||'';
+  indice.querySelectorAll('button[data-h]').forEach(b=>b.setAttribute('aria-current',+b.dataset.h===p.h?'true':'false'));
+}
+const indice=$('indice');
+const ATAJOS='<p class="atajos">Control remoto o teclado: avanzar y retroceder pasan de a un toque. F5 o P: presentar. B o punto: pantalla negra. N: notas. I: índice.</p>';
+const boton=(s,i,n)=>'<button type="button" role="menuitem" data-h="'+i+'">'+s.dataset.nom+'<span>'+n+'</span></button>';
+function armaIndice(){
+  const corto=document.body.classList.contains('corto');
+  if(!corto){indice.innerHTML=hojas.map((s,i)=>boton(s,i,i+1)).join('')+ATAJOS;}
+  else{let n=0;const a=[],b=[];hojas.forEach((s,i)=>{if(s.hasAttribute('data-pitch')||s.classList.contains('extra'))a.push(boton(s,i,++n));else b.push(boton(s,i,'+'));});
+    indice.innerHTML=a.join('')+'<p class="resp">Respaldo para preguntas</p>'+b.join('')+ATAJOS;}
+  marcaActual();
+}
+armaIndice();
+const abreIndice=on=>{indice.classList.toggle('on',on);$('c-cuenta').setAttribute('aria-expanded',on);};
+$('c-cuenta').addEventListener('click',()=>abreIndice(!indice.classList.contains('on')));
+indice.addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;const hi=+b.dataset.h;
+  if(!visible(hojas[hi])){hojas[hi].classList.add('extra');encaja();calcParadas();ponTot();armaIndice();alScroll();}
+  irA(paradas.findIndex(p=>p.h===hi));abreIndice(false);});
+function ponCorto(on){document.body.classList.toggle('corto',on);encaja();if(!on)hojas.forEach(x=>x.classList.remove('extra'));const hActual=paradas[actualP]?paradas[actualP].h:0;calcParadas();ponTot();armaIndice();alScroll();let k=paradas.findIndex(p=>p.h>=hActual);irA(k<0?0:k);}
+
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#indice,#c-cuenta'))abreIndice(false);});
+$('c-prev').addEventListener('click',()=>avanza(-1));
+$('c-next').addEventListener('click',()=>avanza(1));
+const notas=$('notas');
+const togNotas=()=>{const on=!notas.classList.contains('on');notas.classList.toggle('on',on);$('c-notas').setAttribute('aria-pressed',on);};
+$('c-notas').addEventListener('click',togNotas);
+let presenta=false,quietoT=0;
+function pantalla(on){try{if(on&&!document.fullscreenElement&&document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}}
+function ponPres(on){presenta=on;document.body.classList.toggle('presenta',on);$('c-pres').setAttribute('aria-pressed',on);pantalla(on);if(on){calcParadas();irA(paradaPorScroll());}}
+$('c-pres').addEventListener('click',()=>ponPres(!presenta));
+const despierta=()=>{document.body.classList.remove('quieto');clearTimeout(quietoT);quietoT=setTimeout(()=>{if(!indice.classList.contains('on')&&!notas.classList.contains('on'))document.body.classList.add('quieto');},2600);};
+document.addEventListener('pointermove',despierta);despierta();
+const negra=$('negra');
+const togNegra=()=>negra.classList.toggle('on');
+const ADELANTE=['ArrowRight','PageDown','ArrowDown','Enter','MediaTrackNext'];
+const ATRAS=['ArrowLeft','PageUp','ArrowUp','Backspace','MediaTrackPrevious'];
+let ultimaTecla=0;
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  /* si la pantalla está en negro, cualquier tecla de avance o retroceso la vuelve a mostrar */
+  if(negra.classList.contains('on')&&(ADELANTE.includes(k)||ATRAS.includes(k)||k===' ')){e.preventDefault();negra.classList.remove('on');return;}
+  const enBoton=e.target.closest('button');
+  const esAdelante=ADELANTE.includes(k)&&!(k==='Enter'&&enBoton)||(k===' '&&!enBoton);
+  const esAtras=ATRAS.includes(k);
+  if(esAdelante||esAtras){
+    e.preventDefault();
+    const ahora=performance.now();if(e.repeat&&ahora-ultimaTecla<350)return;ultimaTecla=ahora;
+    avanza(esAdelante?1:-1);return;
+  }
+  if(k==='Home'){e.preventDefault();irA(0);}
+  else if(k==='End'){e.preventDefault();irA(paradas.length-1);}
+  else if(k==='F5'){e.preventDefault();ponPres(!presenta);}
+  else if(k==='Escape'){if(indice.classList.contains('on'))abreIndice(false);else if(presenta)ponPres(false);}
+  else if(k==='p'||k==='P'){ponPres(!presenta);}
+  else if(k==='b'||k==='B'||k==='.'||k===','){e.preventDefault();togNegra();}
+  else if(k==='n'||k==='N'){togNotas();}
+  else if(k==='i'||k==='I'){abreIndice(!indice.classList.contains('on'));}
+  else if(k==='f'||k==='F'){pantalla(!document.fullscreenElement);}
+});
+document.addEventListener('fullscreenchange',()=>{setTimeout(()=>{calcParadas();irA(actualP);},250);});
+function deHash(){const id=location.hash.slice(1);if(!id)return;const i=idxDe(id);if(i>-1)irA(i);}
+addEventListener('hashchange',deHash);
+/* encaje: cada hoja entra entera en la pantalla (sin scroll dentro de una parada) */
+function encaja(){const big=innerWidth>=900&&innerHeight>=600;hojas.forEach(h=>{if(h.classList.contains('pin'))return;const c=h.querySelector(':scope>.in');if(!c)return;c.style.zoom='';if(!big||getComputedStyle(h).display==='none')return;const cs=getComputedStyle(h);const pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);const need=c.scrollHeight+pad;if(need>innerHeight+1){c.style.zoom=Math.max(.6,(innerHeight-pad)/c.scrollHeight).toFixed(3);}});}
+addEventListener('resize',()=>{encaja();calcParadas();alScroll();});
+encaja();calcParadas();alScroll();
+if(document.fonts)document.fonts.ready.then(()=>{encaja();calcParadas();alScroll();deHash();});else deHash();
+}
+</script>
+</body>
+</html>

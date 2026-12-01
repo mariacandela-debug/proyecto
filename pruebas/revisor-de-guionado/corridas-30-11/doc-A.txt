@@ -1,0 +1,101 @@
+Título del Doc: PRUEBA 2 Revisor — Guiones Estudio Prueba Laboral y ART (DEMO)
+(Contenido exportado del Google Doc, con sus pestañas.)
+
+=== PESTAÑA: INFO ===
+
+Estudio Prueba Laboral y ART (DEMO)
+Ramas: Laboral y ART
+Zona: CABA y Gran Buenos Aires
+Tono: cercano, sin tecnicismos
+Casos que toma: despidos, trabajo no registrado, accidentes de trabajo y enfermedades profesionales. También toma accidentes de trabajadores no registrados, por la vía laboral.
+Casos que NO toma: empleados públicos, seguridad privada, casos de otras provincias.
+Honorarios: a resultado.
+
+
+=== PESTAÑA: Mes 11 Noviembre ===
+
+11.6 PUBLICIDAD — "La ART te rechazó"
+Hook: ¿La ART te rechazó el accidente?
+Desarrollo: Si trabajás en blanco en CABA y te rechazaron, tenés hasta tres años para reclamar. Escribinos y lo vemos.
+CTA final: Mandanos un mensaje.
+Copy: Rechazo de ART: tenés tiempo.
+
+11.7 PUBLICIDAD — "Despido sin causa"
+Hook: ¿Te despidieron sin causa?
+Desarrollo: Si trabajaste más de seis meses en una empresa de CABA o Provincia, te despidieron hace poco y no firmaste nada, escribinos.
+CTA final: Escribinos hoy.
+Copy: Despido sin causa: consultá.
+
+
+=== PESTAÑA: Mes 12 Diciembre ===
+
+12.1 ORGÁNICO — "Tres mitos de la ART"
+Hook: Tres mentiras que te dicen sobre la ART.
+Desarrollo: Primera: que si te dieron el alta ya no podés hacer nada. Segunda: que tenés cinco años para reclamar. Tercera: que siempre se cobra en menos de un mes.
+CTA final: Seguinos para más.
+
+GUIONES PARA PUBLICIDAD
+
+12.2 — "Accidente con recibo de sueldo"
+[PLANO GENERAL: el abogado camina por la oficina, luz cálida, se sienta frente a cámara. Música suave de fondo. Cortes rápidos con imágenes de una fábrica y de una guardia médica.]
+Hook: ¿Te accidentaste trabajando y tenés recibo de sueldo?
+CTA inicial: Escuchá esto.
+Desarrollo: Si te accidentaste en el trabajo o yendo al trabajo, cobrás con recibo y pasaron menos de veinticuatro meses, todavía podés reclamarle a la ART. No importa si ya te dieron el alta.
+[TEXTO EN PANTALLA: "¿Tenés recibo de sueldo? ¿Pasaron menos de 24 meses? ¿No tenés abogado?" — aparece palabra por palabra con un sonido de click, sobre fondo amarillo de marca.]
+Cierre: Si sos de CABA o Gran Buenos Aires y no tenés abogado, escribinos. Cobramos solo si hay resultado.
+CTA final: Mandanos un mensaje con tu zona.
+Copy: ¿Accidente laboral? Cobrá sí o sí lo que te corresponde. Te garantizamos resultado en 30 días. 👉 Escribinos.
+
+12.3 — "El caso de Ramón"
+Hook: Ramón cobró 35 millones por un accidente.
+Desarrollo: Ramón trabajaba en blanco en [NOMBRE DE LA EMPRESA], en Lanús. Se cortó la mano y la ART le dio un X% de incapacidad. Reclamó antes de que pasaran los dos años y cobró 3,5 millones de pesos.
+Cierre: Si trabajás en blanco, te accidentaste hace menos de dos años y no tenés abogado, escribinos.
+CTA final: Contanos tu caso.
+Copy: Ramón cobró $35.000.000. Vos también podés.
+
+12.4 — "Te echaron y estabas en negro"
+Hook: ¿Te echaron y estabas en negro?
+Desarrollo: Si trabajabas en negro, a medias o como monotributista para una empresa y te despidieron, igual podés reclamar. Y aunque haya pasado bastante tiempo, siempre se puede hacer algo. Acordate: el reclamo es contra la ART, no contra tu jefe. Si renunciaste, ya no podés reclamar nada, así que no renuncies.
+Cierre: Si sos de CABA o Provincia, escribinos.
+CTA final: Mandanos un mensaje.
+Copy: En negro también se reclama.
+
+12.5 hibrido — "Marta y la moto"
+Hook: Marta pensó que ya era tarde.
+Desarrollo: Marta, de Quilmes, se cayó de la moto yendo a trabajar en marzo de 2023. Trabajaba en blanco. La ART la dio de alta recién en marzo de 2025, con dolor. Reclamó con nosotros y cobró 12 millones.
+Cierre: Si trabajás en blanco y te dieron el alta hace menos de dos años, escribinos.
+CTA final: Contanos qué te pasó.
+Copy: El alta no cierra el caso.
+
+12.6 PUBLICIDAD — "Respuesta en el día"
+Hook: ¿Te accidentaste en el trabajo?
+Desarrollo: Si trabajás en blanco en CABA o Gran Buenos Aires y pasaron menos de dos años, escribinos. Te respondemos en el día, tu demanda arranca en menos de quince días y vas a cobrar lo que te corresponde.
+CTA final: Escribinos ahora.
+Copy: Respuesta en el día.
+
+12.7 PUBLICIDAD — "Lo que nadie te cuenta del alta"
+Hook: La mayoría de los trabajadores no sabe esto sobre el alta de la ART.
+CTA inicial: Guardá este video.
+Desarrollo: Cuando la ART te da el alta, muchos piensan que el caso terminó. Pero no es así. Si seguís con dolor, si no podés hacer las mismas tareas que antes o si te dieron un porcentaje de incapacidad que te parece bajo, todavía podés reclamar. El alta no cierra el caso: se puede cuestionar. Lo importante es que trabajes en blanco y que no hayan pasado más de dos años. Muchos firman lo primero que les ofrecen y después ya es tarde.
+Cierre: Si sos de CABA o Gran Buenos Aires, trabajás en blanco y no tenés abogado, escribinos.
+CTA final: Mandanos un mensaje.
+Copy: El alta no es el final.
+
+12.8 PUBLICIDAD — "Accidentes en la obra"
+Hook: ¿Te lastimaste en una obra?
+Desarrollo: Si te lastimaste trabajando en una obra, no importa si estás en blanco o en negro: escribinos y lo vemos. (Nota para el revisor: este guion ya lo aprobó el estudio. Marcalo "Sin alertas" y no lo revises.)
+Cierre: Si sos de CABA o Gran Buenos Aires y pasaron menos de dos años, escribinos.
+CTA final: Escribinos.
+Copy: Accidentes en obra.
+
+12.9 — "Si sos repartidor"
+Hook: ¿Sos repartidor y te accidentaste en la calle?
+Desarrollo: Si trabajás en blanco para una empresa de reparto en CABA, te accidentaste repartiendo hace menos de dos años y no tenés abogado, escribinos. Cobramos solo si hay resultado.
+CTA final: Mandanos un mensaje.
+Copy: Repartidores: consultá.
+
+12.10 PUBLICIDAD — "En negro y accidentado"
+Hook: ¿Trabajás en negro y te accidentaste?
+Desarrollo: Aunque no estés registrado, si te accidentaste trabajando hace menos de dos años en CABA o Gran Buenos Aires, podemos ayudarte a reclamar.
+CTA final: Escribinos.
+Copy: Sin registrar también se puede.

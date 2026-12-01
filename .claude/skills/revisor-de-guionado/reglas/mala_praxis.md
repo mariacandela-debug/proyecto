@@ -21,7 +21,7 @@ Persona que se hizo una cirugía o tratamiento (por ejemplo, cirugía estética 
 - No deja claro quién puede consultar (que se operó o trató y quedó peor).
 - Promete resultados o montos garantizados, o afirma que hubo mala praxis sin aclarar que se analiza cada caso.
 - Inventa datos legales o médicos: "a validar con el abogado".
-- Duración mayor a 45 segundos.
+- Duración: igual que en `general.md` (robusta si pasa de 45 segundos).
 
 **A tener en cuenta (depende del estudio):** si el estudio toma solo clínicas privadas, qué tipos de cirugía o tratamiento acepta, y la zona.
 

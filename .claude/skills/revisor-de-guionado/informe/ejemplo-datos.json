@@ -1,0 +1,142 @@
+{
+  "cliente": "Estudio Prueba ART (DEMO)",
+  "rama": "ART",
+  "zona": "Córdoba",
+  "pestana": "Mes 1",
+  "consultora": "Consultora DEMO",
+  "fecha": "30/11/2026",
+  "tope_segundos": 45,
+  "ideal_segundos": 35,
+  "aviso": "Solo advierte, no corrige: el texto del Doc no se tocó. Reglas de ART al día (avatar sin cambios). Sin ficha del estudio ni tandas anteriores: es un Doc de prueba.",
+  "clave": [
+    {
+      "num": "1.3",
+      "texto": "Invita a trabajadores en negro, que es justo el público que ART excluye."
+    },
+    {
+      "num": "1.2",
+      "texto": "Promete cobro garantizado y dice que hay 3 años para reclamar (en ART son 2)."
+    }
+  ],
+  "preguntas": [
+    "El guion 1.6 no tiene etiqueta: ¿es de publicidad? Te dejo una revisión provisoria."
+  ],
+  "guiones": [
+    {
+      "num": "1.1",
+      "tipo": "PUBLICIDAD",
+      "rama": "ART",
+      "titulo": "Un rechazo no cierra tu caso",
+      "estado": "ok",
+      "palabras": 76,
+      "segundos": 30,
+      "por_que_ok": "Tiene los cuatro filtros: en blanco, zona, plazo de 2 años y sin abogado."
+    },
+    {
+      "num": "1.2",
+      "tipo": "PUBLICIDAD",
+      "rama": "ART",
+      "titulo": "Cobrás sí o sí",
+      "estado": "robusta",
+      "palabras": 139,
+      "segundos": 56,
+      "robustas": [
+        {
+          "tipo": "PROMESA",
+          "cita": "Cobrás sí o sí",
+          "por_que": "Promesa de resultado garantizado. Aparece en el título, el hook y el copy.",
+          "mirar": "Título, hook, CTA final y copy.",
+          "accion": "Sacá \"cobrás sí o sí\" del título, el hook y el copy"
+        },
+        {
+          "tipo": "PRESCRIPCIÓN",
+          "cita": "tenés hasta tres años para reclamar",
+          "por_que": "En ART el plazo es de 2 años; los 3 años son de tránsito.",
+          "mirar": "El CTA inicial.",
+          "accion": "Cambiá \"tres años\" por \"dos años\" en el CTA inicial"
+        },
+        {
+          "tipo": "DURACIÓN",
+          "cita": "139 palabras dichas en cámara",
+          "por_que": "Unos 56 segundos: pasa el tope de 45.",
+          "mirar": "El desarrollo, que es lo que más pesa.",
+          "accion": "Recortá unas 27 palabras del desarrollo (de 56 s a menos de 45)"
+        }
+      ],
+      "tener": [
+        {
+          "cita": "Si tuviste un accidente laboral",
+          "texto": "No dice \"en blanco\". El contexto de ART lo sugiere, pero la frase es amplia."
+        },
+        {
+          "texto": "Faltan la zona (Córdoba) y \"sin abogado\"."
+        }
+      ],
+      "propuesta": "CTA inicial: \"Si trabajás en blanco en Córdoba y pasaron menos de dos años, escuchá esto.\""
+    },
+    {
+      "num": "1.3",
+      "tipo": "PUBLICIDAD",
+      "rama": "ART",
+      "titulo": "Aunque no te hayan registrado",
+      "estado": "robusta",
+      "palabras": 69,
+      "segundos": 28,
+      "robustas": [
+        {
+          "tipo": "PÚBLICO",
+          "cita": "Si trabajás en negro y te accidentaste, también podés reclamarle a la ART",
+          "por_que": "Invita justo al público que el filtro número uno de ART excluye. Todo el guion se apoya en ese público.",
+          "mirar": "Si el estudio toma estos casos; si no, el guion necesita otro ángulo.",
+          "accion": "Confirmá con el estudio si toma trabajadores en negro; si no, cambiá el ángulo del guion"
+        }
+      ],
+      "tener": [
+        {
+          "cita": "9 de cada 10 trabajadores no reclaman por miedo",
+          "texto": "Estadística sin fuente: confirmar si el dato es real."
+        },
+        {
+          "texto": "Que un trabajador no registrado pueda reclamarle a la ART es una afirmación legal que no está en las reglas: a validar con el abogado."
+        }
+      ]
+    },
+    {
+      "num": "1.4",
+      "tipo": "HÍBRIDO",
+      "rama": "ART",
+      "titulo": "De no cobrar nada a $25 millones",
+      "estado": "tener",
+      "palabras": 88,
+      "segundos": 35,
+      "por_que_ok": "El CTA inicial filtra completo y el monto coincide en todo el guion.",
+      "tener": [
+        {
+          "texto": "El caso es de Santa Fe y el estudio es de Córdoba, y el guion no nombra Córdoba: puede traer consultas de otra zona."
+        }
+      ]
+    },
+    {
+      "num": "1.5",
+      "tipo": "ORGÁNICO",
+      "titulo": "Qué es la Comisión Médica",
+      "estado": "organico"
+    },
+    {
+      "num": "1.6",
+      "tipo": "SIN ETIQUETA",
+      "rama": "ART",
+      "titulo": "¿La ART te dio el alta y seguís con dolor?",
+      "estado": "provisoria",
+      "palabras": 92,
+      "segundos": 37,
+      "nota": "Vale solo si me confirmás que es de publicidad.",
+      "por_que_ok": "Tiene filtros de público y un CTA para consultar.",
+      "tener": [
+        {
+          "texto": "Dura unos 37 segundos: un poco más que el ideal de 35."
+        }
+      ]
+    }
+  ]
+}

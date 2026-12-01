@@ -62,5 +62,6 @@ Las **etapas del caso** (sin denuncia, sin alta, en tratamiento, con alta, recha
 
 - RESUELTO: tener el alta o la denuncia NO es un filtro. Los filtros clásicos son trabajador en blanco y caso no prescripto (2 años).
 - Los guiones reales de la consultora cuentan los 2 años **desde el alta** y también "rechazo o minimización en los últimos dos años". El revisor solo alerta si el guion contradice el plazo; no lo calcula. Un guion de ART que diga 3 años es alerta (el plazo de 3 años es de tránsito).
+- **Mientras no se confirme desde cuándo corren los 2 años:** si el guion da fechas y el resultado cambia según se cuente desde el accidente o desde el alta, no es robusta: se marca "a validar con el abogado".
 - Número exacto del plazo para revisar la Comisión Médica.
 - Promesas o palabras prohibidas adicionales.
